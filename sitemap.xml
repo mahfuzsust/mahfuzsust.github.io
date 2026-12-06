@@ -16,20 +16,6 @@
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/2021/07/12/design-job-scheduler/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/2021/07/06/scaling-collaborative-editor/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
     <loc>https://mahfuzsust.github.io/2021/07/04/collaborative-editor/</loc>
     
     <lastmod>2026-12-06</lastmod>
@@ -37,7 +23,21 @@
   </url>
   
   <url>
+    <loc>https://mahfuzsust.github.io/2021/07/12/design-job-scheduler/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+  </url>
+  
+  <url>
     <loc>https://mahfuzsust.github.io/2020/08/25/how-to-implement-cache-in-java/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://mahfuzsust.github.io/2021/07/06/scaling-collaborative-editor/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
@@ -72,63 +72,7 @@
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/categories/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/category/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/search/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/tags/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/2021/07/31/fish-fzf-configuration/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/2021/05/24/min-stack/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
     <loc>https://mahfuzsust.github.io/2021/05/23/fibonacci-number/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/2021/03/24/log-everyday-in-google-spreadsheet/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/2021/03/08/kafka-server-setup/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
@@ -142,7 +86,35 @@
   </url>
   
   <url>
+    <loc>https://mahfuzsust.github.io/2021/07/31/fish-fzf-configuration/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+  </url>
+  
+  <url>
     <loc>https://mahfuzsust.github.io/2020/08/18/hashmap-implementation-for-java/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://mahfuzsust.github.io/2021/03/08/kafka-server-setup/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://mahfuzsust.github.io/2021/03/24/log-everyday-in-google-spreadsheet/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://mahfuzsust.github.io/2021/05/24/min-stack/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
@@ -156,14 +128,14 @@
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/2021/05/23/convert-sorted-array-to-binary-search-tree/</loc>
+    <loc>https://mahfuzsust.github.io/2021/05/23/climbing-stairs/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/2021/05/23/climbing-stairs/</loc>
+    <loc>https://mahfuzsust.github.io/2021/05/23/convert-sorted-array-to-binary-search-tree/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
