@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>Find pair of numbers in an array with a given sum · Mahfuzur Rahman</title>
+  <meta name="description" content="There are multiple ways to find the pair of numbers in a given array. The numbers in the array can be in two ways. 1. Sorted 2. Unsorted If the numbers are…">
+  
+  <meta name="keywords" content="backend engineering,distributed systems,software architecture,Go,Java,AWS,Mahfuzur Rahman">
+  
+  <meta name="author" content="Mahfuzur Rahman">
+  <link rel="canonical" href="https://www.mahfuz.info/2020/08/21/find-pair-of-numbers-in-an-array-with-a-given-sum/">
+  <meta property="og:title" content="Find pair of numbers in an array with a given sum · Mahfuzur Rahman">
+  <meta property="og:description" content="There are multiple ways to find the pair of numbers in a given array. The numbers in the array can be in two ways. 1. Sorted 2. Unsorted If the numbers are…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.mahfuz.info/2020/08/21/find-pair-of-numbers-in-an-array-with-a-given-sum/">
+  <meta property="og:site_name" content="Mahfuzur Rahman">
+  <meta property="og:image" content="https://www.mahfuz.info/favicon.svg">
+  
+  <meta property="article:published_time" content="2020-08-21T11:16:21.000Z">
+  
+  <meta property="article:modified_time" content="2026-12-06T05:08:01.156Z">
+  
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Find pair of numbers in an array with a given sum · Mahfuzur Rahman">
+  <meta name="twitter:description" content="There are multiple ways to find the pair of numbers in a given array. The numbers in the array can be in two ways. 1. Sorted 2. Unsorted If the numbers are…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="/atom.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/site.css">
+
+  
+  
+<link rel="stylesheet" href="/css/article.css">
+
+  
+<meta name="generator" content="Hexo 5.4.0"></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">Mahfuzur Rahman</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        
+        <li>
+          <a href="/">
+            Home
+          </a>
+        </li>
+        
+        <li>
+          <a href="/writing/">
+            Writing
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/">
+            Projects
+          </a>
+        </li>
+        
+        <li>
+          <a href="/about/">
+            About
+          </a>
+        </li>
+        
+      </ul>
+      <div class="nav-social">
+        <a href="https://github.com/mahfuzsust" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahfuzsust/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="site-main">
+    <article class="article-page">
+  <header class="article-header">
+    <p class="article-eyebrow">Algorithms &amp; Problem Solving</p>
+    <h1 class="article-title">Find pair of numbers in an array with a given sum</h1>
+    <div class="article-meta">
+      <time datetime="2020-08-21T11:16:21.000Z">Published August 21st, 2020</time>
+      
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <time datetime="2026-12-06T05:08:01.156Z">Updated December 6th, 2026</time>
+      
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>2 min read</span>
+    </div>
+    
+    <p class="article-categories">
+      
+      <span class="tag-pill tag-pill-muted">Leetcode</span>
+      
+    </p>
+    
+  </header>
+
+  <div class="article-layout">
+    <aside class="article-toc" id="article-toc" aria-label="Table of contents" hidden>
+      <p class="toc-title">On this page</p>
+      <nav id="toc-nav"></nav>
+    </aside>
+    <div class="article-body prose" id="article-content">
+      <p>There are multiple ways to find the pair of numbers in a given array. The numbers in the array can be in two ways.</p>
+<ol>
+<li>Sorted</li>
+<li>Unsorted</li>
+</ol>
+<p>If the numbers are sorted then we can get easily with the complexity of O(n). The brute force approach will be easily applicable for both the sorted and unsorted array of numbers.</p>
+<h3 id="Brute-force"><a href="#Brute-force" class="headerlink" title="Brute force:"></a>Brute force:</h3><p>Brute force approach will check each and every number to determine if it equals to the given sum. The complexity of this approach is O(n²).</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">findPair</span><span class="params">(<span class="keyword">int</span>[] array, <span class="keyword">int</span> sum)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; array.length - <span class="number">1</span>; i++) &#123;</span><br><span class="line">        <span class="keyword">for</span>(<span class="keyword">int</span> j = i + <span class="number">1</span>; j &lt; array.length; j++) &#123;</span><br><span class="line">            <span class="keyword">if</span>(array[i] + array[j] == sum) &#123;</span><br><span class="line">                <span class="comment">// The pair is &#123; array[i], array[j] &#125;</span></span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="Sorted"><a href="#Sorted" class="headerlink" title="Sorted:"></a>Sorted:</h3><p>In this approach, we need to sort the unsorted array(if needed). In this case, the complexity depends on the complexity of the sorting algorithm. If we choose a sorting algorithm of complexity O(n) we can solve this problem in O(n) complexity.</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">findPair</span><span class="params">(<span class="keyword">int</span>[] array, <span class="keyword">int</span> sum)</span> </span>&#123;</span><br><span class="line">    <span class="comment">// any sort method can be used.</span></span><br><span class="line">    Arrays.sort(array);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">int</span> i = <span class="number">0</span>, j = array.length - <span class="number">1</span>;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">while</span>(i &lt; j) &#123;</span><br><span class="line">        <span class="keyword">int</span> pairSum = array[i] + array[j];</span><br><span class="line">        <span class="keyword">if</span>(pairSum == sum) &#123;</span><br><span class="line">            <span class="comment">// The pair is &#123; array[i], array[j] &#125;</span></span><br><span class="line">            <span class="comment">// if we want to continue i++ otherwise break</span></span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span>(pairSum &gt; sum) &#123;</span><br><span class="line">            j--;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            i++;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="Hash-Flag"><a href="#Hash-Flag" class="headerlink" title="Hash / Flag:"></a>Hash / Flag:</h3><p>In this approach, we can get the pairs in O(n) complexity. We can use hashmap or flag array to set counter for each value and check using negation from the given sum.</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">findPair</span><span class="params">(<span class="keyword">int</span>[] array, <span class="keyword">int</span> sum)</span> </span>&#123;</span><br><span class="line">    Map&lt;Integer, Integer&gt; map = <span class="keyword">new</span> HashMap&lt;&gt;();</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; array.length; i++) &#123;</span><br><span class="line">        map.put(array[i], map.getOrDefault(array[i], <span class="number">0</span>) + <span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; array.length; i++) &#123;</span><br><span class="line">        <span class="keyword">if</span>(map.containsKey(sum - array[i])) &#123;</span><br><span class="line">            <span class="comment">// The pair is &#123; array[i], sum - array[i] &#125;</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<p>In this way, we will get the pairs twice. Because in each occurrence it will check with the hashmap and make a pair. We can add a set to get unique pairs.</p>
+<h3 id="Metrics"><a href="#Metrics" class="headerlink" title="Metrics:"></a>Metrics:</h3><p>I tried to run these to get some metrics. Sharing those might help to get some understanding.</p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="center">10000</th>
+<th align="center">100000</th>
+<th align="center">1000000</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Brute force</td>
+<td align="center">22ms</td>
+<td align="center">1453ms</td>
+<td align="center">Too long</td>
+</tr>
+<tr>
+<td align="left">Sorted O(n log(n))</td>
+<td align="center">4ms</td>
+<td align="center">20ms</td>
+<td align="center">293ms</td>
+</tr>
+<tr>
+<td align="left">Hashmap</td>
+<td align="center">8ms</td>
+<td align="center">44ms</td>
+<td align="center">276ms</td>
+</tr>
+</tbody></table>
+
+    </div>
+  </div>
+
+  <nav class="article-adjacent" aria-label="Post navigation">
+    
+    <a class="adjacent-link adjacent-prev" href="/2020/08/25/how-to-implement-cache-in-java/">
+      <span>Previous</span>
+      <strong>How to implement cache in Java</strong>
+    </a>
+    
+    
+    <a class="adjacent-link adjacent-next" href="/2020/08/18/hashmap-implementation-for-java/">
+      <span>Next</span>
+      <strong>HashMap Implementation for Java</strong>
+    </a>
+    
+  </nav>
+
+  
+  
+  <section class="related-posts" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul>
+      
+      <li><a href="/2023/10/15/longest-palindromic-substring/">Longest Palindromic Substring</a></li>
+      
+      <li><a href="/2021/05/24/min-stack/">Min Stack</a></li>
+      
+      <li><a href="/2021/05/23/convert-sorted-array-to-binary-search-tree/">Convert Sorted Array to Binary Search Tree</a></li>
+      
+    </ul>
+  </section>
+  
+</article>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-name">Mahfuzur Rahman</p>
+    <p class="footer-links">
+      <a href="https://github.com/mahfuzsust" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.linkedin.com/in/mahfuzsust/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span aria-hidden="true">·</span>
+      <a href="/atom.xml">RSS</a>
+    </p>
+    <p class="footer-copy">© 2026 Mahfuzur Rahman</p>
+  </div>
+</footer>
+  
+<script src="/js/theme.js"></script>
+
+  
+    
+<script src="/js/post.js"></script>
+
+  
+</body>
+</html>

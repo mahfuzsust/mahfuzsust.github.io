@@ -1,0 +1,108 @@
+.hero {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-name {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.hero-title {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.hero-tagline {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  max-width: 36rem;
+}
+
+.hero-interests {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 40rem;
+}
+
+.home-section + .home-section {
+  margin-top: 2.75rem;
+}
+
+.post-list-item {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-list-item:first-child {
+  padding-top: 0;
+}
+
+.post-list-meta {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.post-list-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.post-list-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.post-list-title a:hover {
+  color: var(--link);
+}
+
+.post-list-excerpt {
+  margin: 0 0 0.65rem;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.post-list-tags {
+  margin: 0;
+}
+
+.project-preview-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-preview-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-preview-item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.project-preview-item h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-preview-item h3 a:hover {
+  color: var(--link);
+}
+
+.project-preview-item p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}

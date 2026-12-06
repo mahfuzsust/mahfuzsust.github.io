@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>Product of Array Except Self · Mahfuzur Rahman</title>
+  <meta name="description" content="Given an array nums of n integers where n &gt; 1, return an array output such that output[i] is equal to the product of all the elements of nums except nums[i…">
+  
+  <meta name="keywords" content="backend engineering,distributed systems,software architecture,Go,Java,AWS,Mahfuzur Rahman">
+  
+  <meta name="author" content="Mahfuzur Rahman">
+  <link rel="canonical" href="https://www.mahfuz.info/2020/08/16/product-of-array-except-self/">
+  <meta property="og:title" content="Product of Array Except Self · Mahfuzur Rahman">
+  <meta property="og:description" content="Given an array nums of n integers where n &gt; 1, return an array output such that output[i] is equal to the product of all the elements of nums except nums[i…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.mahfuz.info/2020/08/16/product-of-array-except-self/">
+  <meta property="og:site_name" content="Mahfuzur Rahman">
+  <meta property="og:image" content="https://www.mahfuz.info/favicon.svg">
+  
+  <meta property="article:published_time" content="2020-08-16T11:23:19.000Z">
+  
+  <meta property="article:modified_time" content="2026-12-06T05:08:01.157Z">
+  
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Product of Array Except Self · Mahfuzur Rahman">
+  <meta name="twitter:description" content="Given an array nums of n integers where n &gt; 1, return an array output such that output[i] is equal to the product of all the elements of nums except nums[i…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="/atom.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/site.css">
+
+  
+  
+<link rel="stylesheet" href="/css/article.css">
+
+  
+<meta name="generator" content="Hexo 5.4.0"></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">Mahfuzur Rahman</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        
+        <li>
+          <a href="/">
+            Home
+          </a>
+        </li>
+        
+        <li>
+          <a href="/writing/">
+            Writing
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/">
+            Projects
+          </a>
+        </li>
+        
+        <li>
+          <a href="/about/">
+            About
+          </a>
+        </li>
+        
+      </ul>
+      <div class="nav-social">
+        <a href="https://github.com/mahfuzsust" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahfuzsust/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="site-main">
+    <article class="article-page">
+  <header class="article-header">
+    <p class="article-eyebrow">Algorithms &amp; Problem Solving</p>
+    <h1 class="article-title">Product of Array Except Self</h1>
+    <div class="article-meta">
+      <time datetime="2020-08-16T11:23:19.000Z">Published August 16th, 2020</time>
+      
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <time datetime="2026-12-06T05:08:01.157Z">Updated December 6th, 2026</time>
+      
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>4 min read</span>
+    </div>
+    
+    <p class="article-categories">
+      
+      <span class="tag-pill tag-pill-muted">Leetcode</span>
+      
+    </p>
+    
+  </header>
+
+  <div class="article-layout">
+    <aside class="article-toc" id="article-toc" aria-label="Table of contents" hidden>
+      <p class="toc-title">On this page</p>
+      <nav id="toc-nav"></nav>
+    </aside>
+    <div class="article-body prose" id="article-content">
+      <p>Given an array <code>nums</code> of <em>n</em> integers where <em>n</em> &gt; 1, return an array <code>output</code> such that <code>output[i]</code> is equal to the product of all the elements of <code>nums</code> except <code>nums[i]</code>.</p>
+<p><strong>Example:</strong></p>
+<p><strong>Input:</strong><code>[1,2,3,4]</code><br><strong>Output:</strong><code>[24,12,8,6]</code></p>
+<p>Problem link: <a target="_blank" rel="noopener" href="https://leetcode.com/problems/product-of-array-except-self">Product of Array Except Self</a></p>
+<p>Solution:</p>
+<p>Let’s start with a brute-force solution.</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">int</span>[] productExceptSelf(<span class="keyword">int</span>[] nums) &#123;</span><br><span class="line">    <span class="keyword">int</span>[] arr = <span class="keyword">new</span> <span class="keyword">int</span>[nums.length];</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; nums.length; i++) &#123;</span><br><span class="line">        <span class="keyword">int</span> mul = <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j &lt; nums.length; j++) &#123;</span><br><span class="line">            <span class="keyword">if</span>(i == j) &#123;</span><br><span class="line">                <span class="keyword">continue</span>;</span><br><span class="line">            &#125;</span><br><span class="line">            mul *= nums[j];</span><br><span class="line">        &#125;</span><br><span class="line">        arr[i] = mul;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> arr;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<p>Clearly, this is not an efficient solution and the time complexity for this solution is O(n²)</p>
+<p>We can improve the implementation using the help of division. We can get the total multiplication value and for each element we divide the item.</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">int</span>[] productExceptSelf(<span class="keyword">int</span>[] nums) &#123;</span><br><span class="line">    <span class="keyword">int</span> mul = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; nums.length; i++) &#123;</span><br><span class="line">        mul *= nums[i];</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; nums.length; i++) &#123;</span><br><span class="line">        nums[i] = mul / nums[i];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> nums;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>This solution seems okay. But we missed an important edge case here. The existence of zero(0). If there is any input 0, it will cause division by zero exception.</p>
+<p>To solve the division by zero exception, we can think of two use cases</p>
+<ol>
+<li>One 0 exists in the input</li>
+<li>0 exists more than once.</li>
+</ol>
+<p>For the use case for 0 existing more than once, we can easily define the result array will have all zeroes inside.</p>
+<p>But, if we have only one 0, then we will only get output for that item only.</p>
+<p><strong>Input:</strong><code>[1,2,0,4,5]</code><br><strong>Output:</strong><code>[0,0,40,0,0]</code></p>
+<p>we can solve the problem using zero counter easily.</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">int</span>[] productExceptSelf(<span class="keyword">int</span>[] nums) &#123;</span><br><span class="line">    <span class="keyword">int</span> mul = <span class="number">1</span>, countZero = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; nums.length; i++) &#123;</span><br><span class="line">        <span class="keyword">if</span>(nums[i] == <span class="number">0</span>) &#123;</span><br><span class="line">            countZero++;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            mul *= nums[i];</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span>(countZero &gt; <span class="number">1</span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="keyword">int</span>[nums.length];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; nums.length; i++) &#123;</span><br><span class="line">        <span class="keyword">if</span>(countZero &gt; <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="keyword">if</span>(nums[i] == <span class="number">0</span>) nums[i] = mul;</span><br><span class="line">            <span class="keyword">else</span> nums[i] = <span class="number">0</span>;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            nums[i] = mul / nums[i];</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> nums;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<p>There is a note in the problem</p>
+<p>**Note: **Please solve it <strong>without division</strong> and in O(<em>n</em>).</p>
+<p>To solve without division, we first need to find pattern of the problem. Let’s find it with provided example input.</p>
+<p><strong>Input:</strong><code>[1,2,3,4]</code><br><strong>Output:</strong><code>[24,12,8,6]</code></p>
+<p>We can distribute the input in left and right section, so that we can multiply left and right to get our result.</p>
+<pre><code>Index: 0
+Nums[Index] = 1 (default)
+Left[Index] = 1
+Right[Index] = 2 * 3 * 4 = 24
+Result[Index] = Left[Index] * Right[Index] = 1 * 24 = 24
+
+Index: 1
+Nums[Index] = 2
+Left[Index] = 1
+Right[Index] = 3 * 4 = 12
+Result[Index] = Left[Index] * Right[Index] = 1 * 12 = 12
+
+Index: 2
+Nums[Index] = 3
+Left[Index] = 1 * 2 = 2
+Right[Index] = 4
+Result[Index] = Left[Index] * Right[Index] = 4 * 2 = 8
+
+Index: 3
+Nums[Index] = 4
+Left[Index] = 1 * 2 * 3 = 6
+Right[Index] = 1 (default)
+Result[Index] = Left[Index] * Right[Index] = 6 * 1 = 6
+</code></pre>
+<p>To generate our left array</p>
+<pre><code>left[i] = left[i - 1] * hums[i - 1]
+</code></pre>
+<p>And our right array</p>
+<pre><code>right[i] = right[i + 1] * hums[i + 1]
+</code></pre>
+<p>So, our solution will be</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">int</span>[] productExceptSelf(<span class="keyword">int</span>[] nums) &#123;</span><br><span class="line">    <span class="keyword">int</span>[] left = <span class="keyword">new</span> <span class="keyword">int</span>[nums.length];</span><br><span class="line">    left[<span class="number">0</span>] = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">1</span>; i &lt; nums.length; i++) &#123;</span><br><span class="line">        left[i] = left[i - <span class="number">1</span>] * nums[i - <span class="number">1</span>];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">int</span>[] right = <span class="keyword">new</span> <span class="keyword">int</span>[nums.length];</span><br><span class="line">    right[nums.length - <span class="number">1</span>] = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = nums.length - <span class="number">2</span>; i &gt;= <span class="number">0</span>; i--) &#123;</span><br><span class="line">        right[i] = right[i + <span class="number">1</span>] * nums[i + <span class="number">1</span>];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; nums.length; i++) &#123;</span><br><span class="line">        nums[i] = left[i] * right[i];</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> nums;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>Please share any other better solution for this problem.</p>
+
+    </div>
+  </div>
+
+  <nav class="article-adjacent" aria-label="Post navigation">
+    
+    <a class="adjacent-link adjacent-prev" href="/2020/08/18/hashmap-implementation-for-java/">
+      <span>Previous</span>
+      <strong>HashMap Implementation for Java</strong>
+    </a>
+    
+    
+  </nav>
+
+  
+  
+  <section class="related-posts" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul>
+      
+      <li><a href="/2023/10/15/longest-palindromic-substring/">Longest Palindromic Substring</a></li>
+      
+      <li><a href="/2021/05/24/min-stack/">Min Stack</a></li>
+      
+      <li><a href="/2021/05/23/convert-sorted-array-to-binary-search-tree/">Convert Sorted Array to Binary Search Tree</a></li>
+      
+    </ul>
+  </section>
+  
+</article>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-name">Mahfuzur Rahman</p>
+    <p class="footer-links">
+      <a href="https://github.com/mahfuzsust" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.linkedin.com/in/mahfuzsust/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span aria-hidden="true">·</span>
+      <a href="/atom.xml">RSS</a>
+    </p>
+    <p class="footer-copy">© 2026 Mahfuzur Rahman</p>
+  </div>
+</footer>
+  
+<script src="/js/theme.js"></script>
+
+  
+    
+<script src="/js/post.js"></script>
+
+  
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>Convert Sorted Array to Binary Search Tree · Mahfuzur Rahman</title>
+  <meta name="description" content="Given an integer array nums where the elements are sorted in ascending order, convert it to a height-balanced binary search tree. A height-balanced binary…">
+  
+  <meta name="keywords" content="backend engineering,distributed systems,software architecture,Go,Java,AWS,Mahfuzur Rahman">
+  
+  <meta name="author" content="Mahfuzur Rahman">
+  <link rel="canonical" href="https://www.mahfuz.info/2021/05/23/convert-sorted-array-to-binary-search-tree/">
+  <meta property="og:title" content="Convert Sorted Array to Binary Search Tree · Mahfuzur Rahman">
+  <meta property="og:description" content="Given an integer array nums where the elements are sorted in ascending order, convert it to a height-balanced binary search tree. A height-balanced binary…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.mahfuz.info/2021/05/23/convert-sorted-array-to-binary-search-tree/">
+  <meta property="og:site_name" content="Mahfuzur Rahman">
+  <meta property="og:image" content="https://www.mahfuz.info/favicon.svg">
+  
+  <meta property="article:published_time" content="2021-05-23T10:17:42.000Z">
+  
+  <meta property="article:modified_time" content="2026-12-06T05:08:01.155Z">
+  
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Convert Sorted Array to Binary Search Tree · Mahfuzur Rahman">
+  <meta name="twitter:description" content="Given an integer array nums where the elements are sorted in ascending order, convert it to a height-balanced binary search tree. A height-balanced binary…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="/atom.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/site.css">
+
+  
+  
+<link rel="stylesheet" href="/css/article.css">
+
+  
+<meta name="generator" content="Hexo 5.4.0"></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">Mahfuzur Rahman</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        
+        <li>
+          <a href="/">
+            Home
+          </a>
+        </li>
+        
+        <li>
+          <a href="/writing/">
+            Writing
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/">
+            Projects
+          </a>
+        </li>
+        
+        <li>
+          <a href="/about/">
+            About
+          </a>
+        </li>
+        
+      </ul>
+      <div class="nav-social">
+        <a href="https://github.com/mahfuzsust" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahfuzsust/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="site-main">
+    <article class="article-page">
+  <header class="article-header">
+    <p class="article-eyebrow">Algorithms &amp; Problem Solving</p>
+    <h1 class="article-title">Convert Sorted Array to Binary Search Tree</h1>
+    <div class="article-meta">
+      <time datetime="2021-05-23T10:17:42.000Z">Published May 23rd, 2021</time>
+      
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <time datetime="2026-12-06T05:08:01.155Z">Updated December 6th, 2026</time>
+      
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>1 min read</span>
+    </div>
+    
+    <p class="article-categories">
+      
+      <span class="tag-pill tag-pill-muted">Leetcode</span>
+      
+    </p>
+    
+  </header>
+
+  <div class="article-layout">
+    <aside class="article-toc" id="article-toc" aria-label="Table of contents" hidden>
+      <p class="toc-title">On this page</p>
+      <nav id="toc-nav"></nav>
+    </aside>
+    <div class="article-body prose" id="article-content">
+      <p>Given an integer array <code>nums</code> where the elements are sorted in <strong>ascending order</strong>, convert <em>it to a <strong>height-balanced</strong> binary search tree</em>.</p>
+<p>A <strong>height-balanced</strong> binary tree is a binary tree in which the depth of the two subtrees of every node never differs by more than one.</p>
+<p><strong>Example 1:</strong><br><img src="https://assets.leetcode.com/uploads/2021/02/18/btree1.jpg"><br>    Input: nums = [-10,-3,0,5,9]<br>    Output: [0,-3,9,-10,null,5]<br>    Explanation: [0,-10,5,null,-3,null,9] is also accepted:</p>
+<p><img src="https://assets.leetcode.com/uploads/2021/02/18/btree2.jpg"><br><strong>Example 2:</strong><br><img src="https://assets.leetcode.com/uploads/2021/02/18/btree.jpg"><br>    Input: nums = [1,3]<br>    Output: [3,1]<br>    Explanation: [1,3] and [3,1] are both a height-balanced BSTs.</p>
+<p><strong>Constraints:</strong></p>
+<ul>
+<li><code>1 &lt;= nums.length &lt;= 104</code></li>
+<li><code>-104 &lt;= nums[i] &lt;= 104</code></li>
+<li><code>nums</code> is sorted in a <strong>strictly increasing</strong> order.</li>
+</ul>
+<p><strong>Solution</strong></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="class"><span class="keyword">class</span> <span class="title">TreeNode</span> </span>&#123;</span><br><span class="line">    <span class="keyword">int</span> val;</span><br><span class="line">    TreeNode left;</span><br><span class="line">    TreeNode right;</span><br><span class="line">    TreeNode() &#123;&#125;</span><br><span class="line">    TreeNode(<span class="keyword">int</span> val) &#123; <span class="keyword">this</span>.val = val; &#125;</span><br><span class="line">    TreeNode(<span class="keyword">int</span> val, TreeNode left, TreeNode right) &#123;</span><br><span class="line">        <span class="keyword">this</span>.val = val;</span><br><span class="line">        <span class="keyword">this</span>.left = left;</span><br><span class="line">        <span class="keyword">this</span>.right = right;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Solution</span> </span>&#123;</span><br><span class="line">    <span class="function"><span class="keyword">private</span> TreeNode <span class="title">sortedArrayToBST</span><span class="params">(<span class="keyword">int</span>[] nums, <span class="keyword">int</span> p, <span class="keyword">int</span> q)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span>(p &gt; q) <span class="keyword">return</span> <span class="keyword">null</span>;</span><br><span class="line">        <span class="keyword">int</span> mid = (q + p) / <span class="number">2</span>;</span><br><span class="line">        TreeNode node = <span class="keyword">new</span> TreeNode(nums[mid]);</span><br><span class="line">        node.left = sortedArrayToBST(nums,p, mid -<span class="number">1</span>);</span><br><span class="line">        node.right = sortedArrayToBST(nums, mid + <span class="number">1</span>, q);</span><br><span class="line">        <span class="keyword">return</span> node;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> TreeNode <span class="title">sortedArrayToBST</span><span class="params">(<span class="keyword">int</span>[] nums)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">return</span> sortedArrayToBST(nums, <span class="number">0</span>, nums.length - <span class="number">1</span>);       </span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+    </div>
+  </div>
+
+  <nav class="article-adjacent" aria-label="Post navigation">
+    
+    <a class="adjacent-link adjacent-prev" href="/2021/05/24/min-stack/">
+      <span>Previous</span>
+      <strong>Min Stack</strong>
+    </a>
+    
+    
+    <a class="adjacent-link adjacent-next" href="/2021/05/23/fibonacci-number/">
+      <span>Next</span>
+      <strong>Fibonacci Number</strong>
+    </a>
+    
+  </nav>
+
+  
+  
+  <section class="related-posts" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul>
+      
+      <li><a href="/2023/10/15/longest-palindromic-substring/">Longest Palindromic Substring</a></li>
+      
+      <li><a href="/2021/05/24/min-stack/">Min Stack</a></li>
+      
+      <li><a href="/2021/05/23/fibonacci-number/">Fibonacci Number</a></li>
+      
+    </ul>
+  </section>
+  
+</article>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-name">Mahfuzur Rahman</p>
+    <p class="footer-links">
+      <a href="https://github.com/mahfuzsust" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.linkedin.com/in/mahfuzsust/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span aria-hidden="true">·</span>
+      <a href="/atom.xml">RSS</a>
+    </p>
+    <p class="footer-copy">© 2026 Mahfuzur Rahman</p>
+  </div>
+</footer>
+  
+<script src="/js/theme.js"></script>
+
+  
+    
+<script src="/js/post.js"></script>
+
+  
+</body>
+</html>

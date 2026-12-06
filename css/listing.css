@@ -1,0 +1,97 @@
+.page-header h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.page-intro {
+  margin: 0 0 2rem;
+  color: var(--text-muted);
+  max-width: 40rem;
+}
+
+.writing-group + .writing-group {
+  margin-top: 2.5rem;
+}
+
+.writing-group h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0 0 0.5rem;
+}
+
+.archive-year {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.archive-year:first-of-type {
+  margin-top: 0;
+}
+
+.project-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.project-entry {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-entry h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+}
+
+.project-entry h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-entry h2 a:hover {
+  color: var(--link);
+}
+
+.project-tagline {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+}
+
+.project-entry h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.project-stack {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.project-status {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.project-status span {
+  color: var(--text);
+}
+
+.projects-note {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
