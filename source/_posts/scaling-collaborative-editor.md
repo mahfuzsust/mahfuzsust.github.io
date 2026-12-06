@@ -42,7 +42,7 @@ The problem of assigning IPs to and instance is manual workload with limited cap
 With multiple instance, there is another issue of socket synchronization. For an example, two user is connected with two different instance. If one user posts an action, other user will not able to respond to it.
 To communicate with these sockets, we need a central place to handle synchronization. Any message broker with pub-sub mechanism will solve. For our use case, we’ll be using redis for this.
 
-{% codeblock lang:javascript %}
+```javascript
 ...
 const { createClient } = require('redis');
 const redisAdapter = require('@socket.io/redis-adapter');
@@ -57,7 +57,7 @@ if (process.env.REDIS_PASSWORD) {
 const subClient = pubClient.duplicate();
 io.adapter(redisAdapter(pubClient, subClient));
 ...
-{% endcodeblock %}
+```
 
 ## Load balance
 
@@ -67,7 +67,7 @@ For load balancing purpose, we’ll be using Nginx as this one of the most popul
 
 When we are having multiple instances, we need to make sure our socket sticks to the instance it already connected to. If every time it connects or creates a new socket in each server, then we are going to have performance hit for sure.
 
-{% codeblock lang:yaml %}
+```yaml
 events {
     worker_connections  1024;
 }
@@ -101,11 +101,11 @@ http {
         server app03:3000;
     }
 }
-{% endcodeblock %}
+```
 
 To test out our load balancing strategy we are going to run our application using docker compose.
 
-{% codeblock lang:yml %}
+```yaml
 version: '3'
 services:
   redis:
@@ -140,7 +140,7 @@ services:
       - app01
       - app02
       - app03
-{% endcodeblock %}
+```
 
 ## Deployment strategy
 After figuring out all the tweaks and improvements, we can deploy our service to the cloud infrastructure. There can be separate front end and backend application to support our application.

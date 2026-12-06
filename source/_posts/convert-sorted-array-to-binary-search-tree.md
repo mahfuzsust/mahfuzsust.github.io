@@ -35,7 +35,7 @@ A **height-balanced** binary tree is a binary tree in which the depth of the two
 - `nums` is sorted in a **strictly increasing** order.
 
 **Solution**
-{% codeblock lang:java %}
+```java
 public class TreeNode {
     int val;
     TreeNode left;
@@ -62,5 +62,5 @@ class Solution {
         return sortedArrayToBST(nums, 0, nums.length - 1);       
     }
 }
-{% endcodeblock %}
+```
 

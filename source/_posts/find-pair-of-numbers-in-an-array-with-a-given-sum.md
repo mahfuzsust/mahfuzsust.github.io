@@ -19,7 +19,7 @@ If the numbers are sorted then we can get easily with the complexity of O(n). Th
 ### Brute force:
 
 Brute force approach will check each and every number to determine if it equals to the given sum. The complexity of this approach is O(n²).
-{% codeblock lang:java %}
+```java
 public void findPair(int[] array, int sum) {
     for(int i = 0; i < array.length - 1; i++) {
         for(int j = i + 1; j < array.length; j++) {
@@ -29,12 +29,12 @@ public void findPair(int[] array, int sum) {
         }
     }
 }
-{% endcodeblock %}
+```
 
 ### Sorted:
 
 In this approach, we need to sort the unsorted array(if needed). In this case, the complexity depends on the complexity of the sorting algorithm. If we choose a sorting algorithm of complexity O(n) we can solve this problem in O(n) complexity.
-{% codeblock lang:java %}
+```java
 public void findPair(int[] array, int sum) {
     // any sort method can be used.
     Arrays.sort(array);
@@ -53,12 +53,12 @@ public void findPair(int[] array, int sum) {
         }
     }
 }
-{% endcodeblock %}
+```
 
 ### Hash / Flag:
 
 In this approach, we can get the pairs in O(n) complexity. We can use hashmap or flag array to set counter for each value and check using negation from the given sum.
-{% codeblock lang:java %}
+```java
 public void findPair(int[] array, int sum) {
     Map<Integer, Integer> map = new HashMap<>();
     for (int i = 0; i < array.length; i++) {
@@ -70,7 +70,7 @@ public void findPair(int[] array, int sum) {
         }
     }
 }
-{% endcodeblock %}
+```
 
 
 In this way, we will get the pairs twice. Because in each occurrence it will check with the hashmap and make a pair. We can add a set to get unique pairs.

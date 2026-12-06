@@ -33,7 +33,7 @@ Each time you can either climb `1` or `2` steps. In how many distinct ways can y
 ## Solution
 
 This is a good example of fibonacci implementation.
-{% codeblock lang:java %}
+```java
 class Solution {
     private int[] val = new int[46];
     public int getValue(int n) {
@@ -51,5 +51,5 @@ class Solution {
         return (getValue(n-1) + getValue(n-2));
     }
 }
-{% endcodeblock %}
+```
 

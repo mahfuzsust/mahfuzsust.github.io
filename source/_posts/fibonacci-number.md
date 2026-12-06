@@ -27,7 +27,7 @@ Given `n`, calculate `F(n)`.
     Input: n = 4 Output: 3 Explanation: F(4) = F(3) + F(2) = 2 + 1 = 3.
 
 Solution
-{% codeblock lang:java %}
+```java
 class Solution {
     private int[] val = new int[31];
     private int getVal(int n) {
@@ -42,5 +42,5 @@ class Solution {
         return getVal(n-1) + getVal(n-2);
     }
 }
-{% endcodeblock %}
+```
 

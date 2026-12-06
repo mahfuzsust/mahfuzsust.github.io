@@ -21,7 +21,7 @@ My tasks will be
 - Create google drive folders to organize
 
 First, we need to create a clone of the template sheet.
-{% codeblock lang:java %}
+```java
 function cloneTemplateDaily() {
   var name = Utilities.formatDate(new Date(), "GMT", "dd-MM-yyyy");
   
@@ -35,11 +35,11 @@ function cloneTemplateDaily() {
   }
   ss.setActiveSheet(duplicate_sheet);
 }
-{% endcodeblock %}
+```
 
 
 Then I need to backup the sheet to my google drive
-{% codeblock lang:java %}
+```java
 function backupSheetMonthly() {
   var lastMonthDate = getLastMonthDate();
   var fileName = Utilities.formatDate(lastMonthDate, "GMT", "MMMM, yyyy");
@@ -54,11 +54,11 @@ function backupSheetMonthly() {
     deleteSheets();
   }
 }
-{% endcodeblock %}
+```
 
 
 Now, all the methods that I require
-{% codeblock lang:java %}
+```java
 function fileExist(name, folder) {
   var files = folder.getFilesByName(name);
   while(files.hasNext()){
@@ -110,7 +110,7 @@ function deleteSheets() {
     }
   }
 }
-{% endcodeblock %}
+```
 
 
 Lastly, I created two separate trigger that will call my two functions

@@ -41,7 +41,7 @@ Implement the `MinStack` class:
     minStack.getMin(); // return -2
 
 **Solution:**
-{% codeblock lang:java %}
+```java
 class MinStack {
     private List<Integer> values = null;
     private List<Integer> mins = null;
@@ -76,5 +76,5 @@ class MinStack {
         return this.mins.get(this.mins.size() - 1);
     }
 }
-{% endcodeblock %}
+```
 

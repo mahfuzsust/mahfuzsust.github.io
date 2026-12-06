@@ -35,7 +35,7 @@ Let's define some project requirement to start on
 ## Initial setup
 First we need a Node.js server which will host our application server and respond the front end in root endpoint.
 
-{% codeblock %}
+```json
 // package.json
 {
   "name": "<NAME>",
@@ -60,11 +60,11 @@ First we need a Node.js server which will host our application server and respon
     "nodemon": "^2.0.9"
   }
 }
-{% endcodeblock %}
+```
 
 I've added a redirection in the root endpoint to generate document id and load the html. If we store the document user specific then this step is completely unnecessary.
 
-{% codeblock lang:javascript %}
+```javascript
 //server.js
 
 const express = require('express');
@@ -93,11 +93,11 @@ app.listen(port, () => {
   console.log(`Example app listening at http://localhost:${port}`)
 })
 
-{% endcodeblock %}
+```
 
 Adding CKEditor in our front end application along with bootstrap for simplicity.
 
-{% codeblock lang:html %}
+```html
 <!-- index.html -->
 
 <!DOCTYPE html>
@@ -134,11 +134,11 @@ Adding CKEditor in our front end application along with bootstrap for simplicity
 </body>
 
 </html>
-{% endcodeblock %}
+```
 
 We will get the document ID from the path
 
-{% codeblock lang:javascript %}
+```javascript
 // writer.js
 const documentId = new URL(window.location.href).pathname.substring(1);
 
@@ -149,7 +149,7 @@ editor.getData();
 
 // Set data
 editor.setData("Hello world");
-{% endcodeblock %}
+```
 
 ## Collaborative editing
 To add collaboration in our editor, we have different way to implement.
@@ -169,7 +169,7 @@ In this phase, we are going to add socket implementation in our project.
 
 Our server will listen to socket ports.
 
-{% codeblock lang:javascript %}
+```javascript
 // server.js
 ...
 const httpServer = require("http").createServer(app);
@@ -181,12 +181,12 @@ io.on("connection", socket => {
 
 httpServer.listen(port);
 
-{% endcodeblock %}
+```
 
 ## Real-time user management (Optional)
 We will show the connected users and update the list real-time.
 
-{% codeblock lang:javascript %}
+```javascript
 // server.js
 ...
 let roomMembers = {};
@@ -228,11 +228,11 @@ io.on("connection", socket => {
     });
 });
 ...
-{% endcodeblock %}
+```
 
 Add a list node to show all the connected users.
 
-{% codeblock lang:html %}
+```html
 ...
 <div class="row">
     <div class="col-5">
@@ -253,11 +253,11 @@ Add a list node to show all the connected users.
     </div>
 </div>
 ...
-{% endcodeblock %}
+```
 
 Dynamically add the users to DOM
 
-{% codeblock lang:javascript %}
+```javascript
 // writer.js
 ...
 let socket;
@@ -304,7 +304,7 @@ function registerUserListener() {
 }
 register.addEventListener('click', registerUserListener);
 ...
-{% endcodeblock %}
+```
 
 ## Collaborative editing
 
@@ -352,7 +352,7 @@ For this project, I have used CKEditor 5 [```diffToChanges```](https://ckeditor.
 
 ## OT implementation
 
-{% codeblock lang:javascript %}
+```javascript
 // server.js
 ...
 socket.on('content_change', (data) => {
@@ -360,13 +360,13 @@ socket.on('content_change', (data) => {
     socket.to(room).emit('content_change', data.changes);
 });
 ...
-{% endcodeblock %}
+```
 
 Now, We need to apply transformation to the editor content. In the code, I publish changes to the socket after the user stopped typing. In this case, the user will compare the changes with the sync state and then apply the changes to the state and publish the changes to the socket.
 
 While receiving the change, first it'll check with the sync state and then apply it there. After that, it'll apply the local changes to the state and apply and set value of the editor. For the local additional changes it'll then publish again to the socket.
 
-{% codeblock lang:javascript %}
+```javascript
 // writer.js
 ...
 // Sync state store
@@ -424,10 +424,10 @@ editor.on('key', () => {
     timeout = setTimeout(applyLocalChanges, 1000);
 });
 ...
-{% endcodeblock %}
+```
 
 ## Containerization
-{% codeblock %}
+```dockerfile
 FROM node:16-alpine
 ENV NODE_ENV=production
 
@@ -442,7 +442,7 @@ COPY . .
 EXPOSE 3000
 
 CMD [ "node", "server.js" ]
-{% endcodeblock %}
+```
 
 In the next part, I'll share the ideas and implementation to scale this application.
 

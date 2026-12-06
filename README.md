@@ -139,6 +139,8 @@ featured: true   # optional; shows in homepage “Featured writing”
 
 Set **`date`** explicitly so permalinks and sort order are predictable. Slug comes from the filename (`new_post_name` in `_config.yml`).
 
+For code samples, use **fenced markdown blocks** with a language tag (` ```java `, ` ```bash `, ` ```javascript `, etc.). Do not use Hexo `{% codeblock %}` tags. Mermaid diagrams use a ` ```mermaid ` fence.
+
 ### Projects page
 
 Edit `source/_data/projects.json` (name, url, tagline, problem, stack, decisions, status).

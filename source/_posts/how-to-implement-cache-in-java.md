@@ -46,7 +46,7 @@ In our design, we will use
 We are using doubly linked list to determine which key to delete and have the benefit of adding and deleting keys in O(1).
 
 Initially we will declare a model to store our key-value pair, hit count and reference node to point previous and next node.
-{% codeblock lang:java %}
+```java
 public class CacheItem<K, V> {
     private K key;    
     private V value;    
@@ -62,11 +62,11 @@ public class CacheItem<K, V> {
     }    
     // getter / setter
 }
-{% endcodeblock %}
+```
 
 
 Now, we can outline our cache class with basic functionalities of get, put, delete and size.
-{% codeblock lang:java %}
+```java
 public class Cache<K, V> {
     private Map<K, CacheItem> map;
     private CacheItem first, last;
@@ -98,7 +98,7 @@ public class Cache<K, V> {
         return missCount;
     }
 }
-{% endcodeblock %}
+```
 
 
 We also included hit count and miss count to determine the performance of our cache.
@@ -111,7 +111,7 @@ For our put method
 2. Otherwise, If size exceeds capacity
 3. Delete existing node using appropriate strategy
 4. Add new node in the top
-{% codeblock lang:java %}
+```java
 public void put(K key, V value) {
     CacheItem node = new CacheItem(key, value);
     if(map.containsKey(key) == false) {
@@ -122,14 +122,14 @@ public void put(K key, V value) {
     }    
     map.put(key, node);
 }
-{% endcodeblock %}
+```
 
 
 In our delete method
 
 - Remove node from map
 - Delete all references associated with that node.
-{% codeblock lang:java %}
+```java
 private void deleteNode(CacheItem node) {    
     if(node == null) {        
         return;    
@@ -144,11 +144,11 @@ private void deleteNode(CacheItem node) {
     node = null; // Optional, collected by GC    
     size--;
 }
-{% endcodeblock %}
+```
 
 
 We can add node in the top. The last pointer will reference to the last inserted node.
-{% codeblock lang:java %}
+```java
 private void addNodeToLast(CacheItem node) {
     if(last != null) {
         last.setNext(node);
@@ -161,7 +161,7 @@ private void addNodeToLast(CacheItem node) {
     }
     size++;
 }
-{% endcodeblock %}
+```
 
 
 In our get method,
@@ -169,7 +169,7 @@ In our get method,
 - Get data from map
 - Increment the counter for that item. ( Useful for lease frequently used )
 - Reorder the linked list.
-{% codeblock lang:java %}
+```java
 public V get(K key) {
     if(map.containsKey(key) == false) {
         return null;
@@ -179,7 +179,7 @@ public V get(K key) {
     reorder(node);
     return (V) node.getValue();
 }
-{% endcodeblock %}
+```
 
 
 Reorder is the key for this implementation. For different algorithm this reorder to delete method will change.
@@ -189,7 +189,7 @@ Reorder is the key for this implementation. For different algorithm this reorder
 Delete candidate is the oldest used entry.
 
 - The latest accessed node will be at the last end along with newly added items. In this way, we can delete from the first easily.
-{% codeblock lang:java %}
+```java
 private void reorder(CacheItem node) {
     if(last == node) {
         return;
@@ -204,7 +204,7 @@ private void reorder(CacheItem node) {
     node.setNext(null);
     last = node;
 }
-{% endcodeblock %}
+```
 
 
 #### Least Frequently Used (LFU)
@@ -216,7 +216,7 @@ We have to sort items based on the frequency the nodes being accessed.
 To avoid getting deleted, for each accessed items needs to reach top based on their frequency.
 
 - Iterated a loop, which swaps the node if the frequency is greater than it’s next node frequency.
-{% codeblock lang:java %}
+```java
 private void reorder(CacheItem node) {
     if(last == node) {
         return;
@@ -245,13 +245,13 @@ private void reorder(CacheItem node) {
         last = node;
     }
 }
-{% endcodeblock %}
+```
 
 
 This way, there is an edge case where, after adding items that require delete from the start can cause deletion of the high frequency node.
 
 To solve this issue, we need to add nodes pointing our first node for least frequently accessed.
-{% codeblock lang:java %}
+```java
 private void addNodeToFirst(CacheItem node) {
     if(first != null) {
         node.setNext(first);
@@ -264,7 +264,7 @@ private void addNodeToFirst(CacheItem node) {
     }
     size++;
 }
-{% endcodeblock %}
+```
 
 
 #### First In First Out (FIFO)

@@ -3,11 +3,16 @@ title: Kafka server setup
 slug: kafka-server-setup
 date: 2021-03-08T13:24:34.000Z
 date_updated: 2021-03-08T13:24:34.000Z
-tags: kafka
+description: Shell script to download Kafka, start ZooKeeper and brokers, and launch additional broker instances locally.
+tags:
+  - kafka
+categories:
+  - Tools
 ---
 
-Script to start a kafka server
-{% codeblock lang:bash %}
+Script to start a Kafka server locally (download bundle, ZooKeeper, and one or more brokers):
+
+```bash
 #!/bin/sh
 
 setProperty(){
@@ -91,6 +96,6 @@ do
 
     counter=$(( counter+1 ))
 done
-{% endcodeblock %}
+```
 
 

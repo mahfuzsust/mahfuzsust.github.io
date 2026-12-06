@@ -35,7 +35,7 @@ If palindrome,
 
 To check if palindrome
 
-{% codeblock lang:java %}
+```java
 private static boolean isPalindrome(char[] arr, int start, int end) {
     if(start == end) {
         return true;
@@ -47,10 +47,10 @@ private static boolean isPalindrome(char[] arr, int start, int end) {
 
     return true;
 }
-{% endcodeblock %}
+```
 
 Now we generate all the substrings and then check if palindrome or not.
-{% codeblock lang:java %}
+```java
 public String longestPalindrome(String s) {
     char[] arr = s.toCharArray();
     
@@ -70,7 +70,7 @@ public String longestPalindrome(String s) {
     }
     return ans;
 }
-{% endcodeblock %}
+```
 
 To generate the substring the complexity is \\(O(n^2)\\) and for each substring checking palindrome take \\(O(n)\\). In total the complexity of the solution is \\(O(n^3)\\)
 
@@ -88,7 +88,7 @@ if arr[start] == arr[end]
 
 Let's write the solution.
 
-{% codeblock lang:java %}
+```java
 public static String longestPalindrome(String s) {
     int n = s.length();
     if(n < 2) {
@@ -119,7 +119,7 @@ public static String longestPalindrome(String s) {
     }
     return ans;
 }
-{% endcodeblock %}
+```
 
 In this solution we are building our boolean \\((n*n)\\) in bottom up approach. For our example `cbaba` from last the order of substring will be 
 ```
@@ -147,7 +147,7 @@ We just removed the use of `isPalindrome` function here but the loop will remain
 ### Expand around the center
 In the brute-force approach, we checked if the string is palindrome by starting from both the edges and traverse to center. In this approach we will start from the center expand one by one level to check if the string is palindrome. For example, in `atoyota` we will start with `y` then `oyo`, `toyot` and lastly `atoyota`. Here for every position we will expand and check if palindrome or not.
 
-{% codeblock lang:java %}
+```java
 private static String expand(char[] arr, int start, int end) {
     while(start >= 0 && end < arr.length && arr[start] == arr[end]) {
         start--;
@@ -155,7 +155,7 @@ private static String expand(char[] arr, int start, int end) {
     }
     return new String(arr, start+1, (end - 1) - (start + 1) + 1);
 }
-{% endcodeblock %}
+```
 
 If we call this `expand` function, we'll get the longest palindrome of that position.
 (`atoyota`, 3, 3) -> `atoyota`
@@ -166,7 +166,7 @@ We can see it's working for odd length string with giving the same position. For
 
 The next step will be loop through all the positions in the string to get the longest palindrome.
 
-{% codeblock lang:java %}
+```java
 public String longestPalindrome(String s) {
     if(s.length() < 2) {
         return s;
@@ -188,7 +188,7 @@ public String longestPalindrome(String s) {
     }
     return ans;
 }
-{% endcodeblock %}
+```
 
 In this approach, we are only looping through the length of the string and expanding to the edge. For looping through all the positions the complexity will be \\( O(n) \\) and to expand the complexity is \\( O(n) \\). The total complexity of the solution is \\( O(n^2) \\) and having the memory complexity of \\( O(n) \\). The time complexity is similar to our dynamic programming solution but the advantage is the memory complexity.
 

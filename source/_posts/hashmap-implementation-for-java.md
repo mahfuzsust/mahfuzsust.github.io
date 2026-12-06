@@ -32,7 +32,7 @@ Multiple hash can have same hash key. For that reason, there is a bucket or cont
 Let’s dive into a basic implementation of our hashmap.
 
 Firstly, we need an array to store all the keys, a bucket model to store all the entry and a wrapper for our key, value pair.
-{% codeblock lang:java %}
+```java
 public class MyKeyValueEntry<K, V> {
     private K key;
     private V value;
@@ -43,11 +43,11 @@ public class MyKeyValueEntry<K, V> {
     }    // getters & setters
     // hashCode & equals
 }
-{% endcodeblock %}
+```
 
 
 Bucket to store all the key values
-{% codeblock lang:java %}
+```java
 public class MyMapBucket {
     private List<MyKeyValueEntry> entries;
 
@@ -69,11 +69,11 @@ public class MyMapBucket {
         this.entries.remove(entry);
     }
 }
-{% endcodeblock %}
+```
     
 
 Lastly, implementation of our hashmap
-{% codeblock lang:java %}
+```java
 public class MyHashMap<K, V> {
     private int CAPACITY = 10;
     private MyMapBucket[] bucket;
@@ -129,7 +129,7 @@ public class MyHashMap<K, V> {
         return size;
     }
 }
-{% endcodeblock %}
+```
 
 
 **Put into map:**

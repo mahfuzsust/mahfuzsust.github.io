@@ -20,7 +20,7 @@ Problem link: [Product of Array Except Self](https://leetcode.com/problems/produ
 Solution:
 
 Let’s start with a brute-force solution.
-{% codeblock lang:java %}
+```java
 public int[] productExceptSelf(int[] nums) {
     int[] arr = new int[nums.length];
     for(int i = 0; i < nums.length; i++) {
@@ -35,14 +35,14 @@ public int[] productExceptSelf(int[] nums) {
     }
     return arr;
 }
-{% endcodeblock %}
+```
 
 
 Clearly, this is not an efficient solution and the time complexity for this solution is O(n²)
 
 We can improve the implementation using the help of division. We can get the total multiplication value and for each element we divide the item.
 
-{% codeblock lang:java %}
+```java
 public int[] productExceptSelf(int[] nums) {
     int mul = 1;
     for(int i = 0; i < nums.length; i++) {
@@ -54,7 +54,7 @@ public int[] productExceptSelf(int[] nums) {
     }
     return nums;
 }
-{% endcodeblock %}
+```
 
 This solution seems okay. But we missed an important edge case here. The existence of zero(0). If there is any input 0, it will cause division by zero exception.
 
@@ -71,7 +71,7 @@ But, if we have only one 0, then we will only get output for that item only.
 **Output:**`[0,0,40,0,0]`
 
 we can solve the problem using zero counter easily.
-{% codeblock lang:java %}
+```java
 public int[] productExceptSelf(int[] nums) {
     int mul = 1, countZero = 0;
     for(int i = 0; i < nums.length; i++) {
@@ -94,7 +94,7 @@ public int[] productExceptSelf(int[] nums) {
     }
     return nums;
 }
-{% endcodeblock %}
+```
 
 
 There is a note in the problem
@@ -142,7 +142,7 @@ And our right array
 
 So, our solution will be
 
-{% codeblock lang:java %}
+```java
 public int[] productExceptSelf(int[] nums) {
     int[] left = new int[nums.length];
     left[0] = 1;
@@ -159,6 +159,6 @@ public int[] productExceptSelf(int[] nums) {
     }
     return nums;
 }
-{% endcodeblock %}
+```
 
 Please share any other better solution for this problem.
