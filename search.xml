@@ -53,7 +53,7 @@
     <title>AVL (Balanced Binary Search Tree)</title>
     <url>/2021/08/05/balanced-binary-tree/</url>
     <content><![CDATA[<p><img src="https://miro.medium.com/max/2000/1*ic9Ou8ZXZeiADVCXpOaKIw.jpeg" alt="Binary Search Tree"></p>
-<p>In our previous post(<a href="https://www.mahfuz.info/2021/07/27/binary-search-tree/">Binary Search Tree</a>), we have discussed binary search trees. We have checked out the insertion, deletion, and find operation for a BST.</p>
+<p>In our previous post(<a href="https://mahfuzsust.github.io/2021/07/27/binary-search-tree/">Binary Search Tree</a>), we have discussed binary search trees. We have checked out the insertion, deletion, and find operation for a BST.</p>
 <p>In the best-case scenario, BST can provide O(log n) complexity but in the worst-case scenario, this gives us O(n) complexity. The worst-case can happen if the input data is sorted in any order. To prevent the worst case, there are extensions that can help us maintain the binary tree balanced and get the best outcome. Some of them are,</p>
 <ul>
 <li>AVL tree</li>

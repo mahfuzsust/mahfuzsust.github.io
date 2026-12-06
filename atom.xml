@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Mahfuzur Rahman</title>
-  <icon>https://www.mahfuz.info/icon.png</icon>
+  <icon>https://mahfuzsust.github.io/icon.png</icon>
   <subtitle>Senior Backend Engineer</subtitle>
-  <link href="https://www.mahfuz.info/atom.xml" rel="self"/>
+  <link href="https://mahfuzsust.github.io/atom.xml" rel="self"/>
   
-  <link href="https://www.mahfuz.info/"/>
+  <link href="https://mahfuzsust.github.io/"/>
   <updated>2026-12-06T05:14:33.630Z</updated>
-  <id>https://www.mahfuz.info/</id>
+  <id>https://mahfuzsust.github.io/</id>
   
   <author>
     <name>Mahfuzur Rahman</name>
@@ -18,8 +18,8 @@
   
   <entry>
     <title>Longest Palindromic Substring</title>
-    <link href="https://www.mahfuz.info/2023/10/15/longest-palindromic-substring/"/>
-    <id>https://www.mahfuz.info/2023/10/15/longest-palindromic-substring/</id>
+    <link href="https://mahfuzsust.github.io/2023/10/15/longest-palindromic-substring/"/>
+    <id>https://mahfuzsust.github.io/2023/10/15/longest-palindromic-substring/</id>
     <published>2023-10-15T10:00:00.000Z</published>
     <updated>2026-12-06T05:14:33.630Z</updated>
     
@@ -45,21 +45,21 @@ There are multiple wa</summary>
     
     
     
-    <category term="leetcode" scheme="https://www.mahfuz.info/categories/leetcode/"/>
+    <category term="leetcode" scheme="https://mahfuzsust.github.io/categories/leetcode/"/>
     
     
-    <category term="algorithm" scheme="https://www.mahfuz.info/tags/algorithm/"/>
+    <category term="algorithm" scheme="https://mahfuzsust.github.io/tags/algorithm/"/>
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
   </entry>
   
   <entry>
     <title>AVL (Balanced Binary Search Tree)</title>
-    <link href="https://www.mahfuz.info/2021/08/05/balanced-binary-tree/"/>
-    <id>https://www.mahfuz.info/2021/08/05/balanced-binary-tree/</id>
+    <link href="https://mahfuzsust.github.io/2021/08/05/balanced-binary-tree/"/>
+    <id>https://mahfuzsust.github.io/2021/08/05/balanced-binary-tree/</id>
     <published>2021-08-05T08:38:00.000Z</published>
-    <updated>2026-12-06T05:08:01.155Z</updated>
+    <updated>2026-12-06T05:23:56.179Z</updated>
     
     
     <summary type="html">In our previous post(Binary Search Tree), we have discussed binary search trees. We have checked out the insertion, deletion, and find operation for a BST.
@@ -68,23 +68,23 @@ In the best-case scenario, BST can provide O(log n) complexity but in the worst-
     
     
     
-    <category term="Algorithm" scheme="https://www.mahfuz.info/categories/Algorithm/"/>
+    <category term="Algorithm" scheme="https://mahfuzsust.github.io/categories/Algorithm/"/>
     
     
-    <category term="binary search tree" scheme="https://www.mahfuz.info/tags/binary-search-tree/"/>
+    <category term="binary search tree" scheme="https://mahfuzsust.github.io/tags/binary-search-tree/"/>
     
-    <category term="algorithm" scheme="https://www.mahfuz.info/tags/algorithm/"/>
+    <category term="algorithm" scheme="https://mahfuzsust.github.io/tags/algorithm/"/>
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="avl" scheme="https://www.mahfuz.info/tags/avl/"/>
+    <category term="avl" scheme="https://mahfuzsust.github.io/tags/avl/"/>
     
   </entry>
   
   <entry>
     <title>Fish FZF Configuration</title>
-    <link href="https://www.mahfuz.info/2021/07/31/fish-fzf-configuration/"/>
-    <id>https://www.mahfuz.info/2021/07/31/fish-fzf-configuration/</id>
+    <link href="https://mahfuzsust.github.io/2021/07/31/fish-fzf-configuration/"/>
+    <id>https://mahfuzsust.github.io/2021/07/31/fish-fzf-configuration/</id>
     <published>2021-07-31T18:48:13.000Z</published>
     <updated>2026-12-06T05:08:01.156Z</updated>
     
@@ -105,19 +105,19 @@ Simple, fast and user-friendly alternative to</summary>
     
     
     
-    <category term="Tools" scheme="https://www.mahfuz.info/categories/Tools/"/>
+    <category term="Tools" scheme="https://mahfuzsust.github.io/categories/Tools/"/>
     
     
-    <category term="fish" scheme="https://www.mahfuz.info/tags/fish/"/>
+    <category term="fish" scheme="https://mahfuzsust.github.io/tags/fish/"/>
     
-    <category term="fzf" scheme="https://www.mahfuz.info/tags/fzf/"/>
+    <category term="fzf" scheme="https://mahfuzsust.github.io/tags/fzf/"/>
     
   </entry>
   
   <entry>
     <title>Binary Search Tree</title>
-    <link href="https://www.mahfuz.info/2021/07/27/binary-search-tree/"/>
-    <id>https://www.mahfuz.info/2021/07/27/binary-search-tree/</id>
+    <link href="https://mahfuzsust.github.io/2021/07/27/binary-search-tree/"/>
+    <id>https://mahfuzsust.github.io/2021/07/27/binary-search-tree/</id>
     <published>2021-07-27T17:02:51.000Z</published>
     <updated>2026-12-06T05:08:01.155Z</updated>
     
@@ -130,21 +130,21 @@ Properties
     
     
     
-    <category term="Algorithm" scheme="https://www.mahfuz.info/categories/Algorithm/"/>
+    <category term="Algorithm" scheme="https://mahfuzsust.github.io/categories/Algorithm/"/>
     
     
-    <category term="binary search tree" scheme="https://www.mahfuz.info/tags/binary-search-tree/"/>
+    <category term="binary search tree" scheme="https://mahfuzsust.github.io/tags/binary-search-tree/"/>
     
-    <category term="algorithm" scheme="https://www.mahfuz.info/tags/algorithm/"/>
+    <category term="algorithm" scheme="https://mahfuzsust.github.io/tags/algorithm/"/>
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
   </entry>
   
   <entry>
     <title>Design a job scheduler</title>
-    <link href="https://www.mahfuz.info/2021/07/12/design-job-scheduler/"/>
-    <id>https://www.mahfuz.info/2021/07/12/design-job-scheduler/</id>
+    <link href="https://mahfuzsust.github.io/2021/07/12/design-job-scheduler/"/>
+    <id>https://mahfuzsust.github.io/2021/07/12/design-job-scheduler/</id>
     <published>2021-07-12T08:41:52.000Z</published>
     <updated>2026-12-06T05:13:01.721Z</updated>
     
@@ -163,21 +163,21 @@ In the real world, we find lots of use cases of a job scheduler. For example,
     
     
     
-    <category term="System design" scheme="https://www.mahfuz.info/categories/System-design/"/>
+    <category term="System design" scheme="https://mahfuzsust.github.io/categories/System-design/"/>
     
     
-    <category term="scheduler" scheme="https://www.mahfuz.info/tags/scheduler/"/>
+    <category term="scheduler" scheme="https://mahfuzsust.github.io/tags/scheduler/"/>
     
-    <category term="redis" scheme="https://www.mahfuz.info/tags/redis/"/>
+    <category term="redis" scheme="https://mahfuzsust.github.io/tags/redis/"/>
     
-    <category term="programming" scheme="https://www.mahfuz.info/tags/programming/"/>
+    <category term="programming" scheme="https://mahfuzsust.github.io/tags/programming/"/>
     
   </entry>
   
   <entry>
     <title>Scale a real-time collaborative editor</title>
-    <link href="https://www.mahfuz.info/2021/07/06/scaling-collaborative-editor/"/>
-    <id>https://www.mahfuz.info/2021/07/06/scaling-collaborative-editor/</id>
+    <link href="https://mahfuzsust.github.io/2021/07/06/scaling-collaborative-editor/"/>
+    <id>https://mahfuzsust.github.io/2021/07/06/scaling-collaborative-editor/</id>
     <published>2021-07-06T09:43:10.000Z</published>
     <updated>2026-12-06T05:13:01.721Z</updated>
     
@@ -192,21 +192,21 @@ To </summary>
     
     
     
-    <category term="System design" scheme="https://www.mahfuz.info/categories/System-design/"/>
+    <category term="System design" scheme="https://mahfuzsust.github.io/categories/System-design/"/>
     
     
-    <category term="socket" scheme="https://www.mahfuz.info/tags/socket/"/>
+    <category term="socket" scheme="https://mahfuzsust.github.io/tags/socket/"/>
     
-    <category term="node.js" scheme="https://www.mahfuz.info/tags/node-js/"/>
+    <category term="node.js" scheme="https://mahfuzsust.github.io/tags/node-js/"/>
     
-    <category term="ckeditor" scheme="https://www.mahfuz.info/tags/ckeditor/"/>
+    <category term="ckeditor" scheme="https://mahfuzsust.github.io/tags/ckeditor/"/>
     
   </entry>
   
   <entry>
     <title>Building a real-time collaborative editor</title>
-    <link href="https://www.mahfuz.info/2021/07/04/collaborative-editor/"/>
-    <id>https://www.mahfuz.info/2021/07/04/collaborative-editor/</id>
+    <link href="https://mahfuzsust.github.io/2021/07/04/collaborative-editor/"/>
+    <id>https://mahfuzsust.github.io/2021/07/04/collaborative-editor/</id>
     <published>2021-07-04T11:57:02.000Z</published>
     <updated>2026-12-06T05:13:01.721Z</updated>
     
@@ -217,21 +217,21 @@ I planned to design and develop such a system which can handle basic t</summary>
     
     
     
-    <category term="System design" scheme="https://www.mahfuz.info/categories/System-design/"/>
+    <category term="System design" scheme="https://mahfuzsust.github.io/categories/System-design/"/>
     
     
-    <category term="socket" scheme="https://www.mahfuz.info/tags/socket/"/>
+    <category term="socket" scheme="https://mahfuzsust.github.io/tags/socket/"/>
     
-    <category term="node.js" scheme="https://www.mahfuz.info/tags/node-js/"/>
+    <category term="node.js" scheme="https://mahfuzsust.github.io/tags/node-js/"/>
     
-    <category term="ckeditor" scheme="https://www.mahfuz.info/tags/ckeditor/"/>
+    <category term="ckeditor" scheme="https://mahfuzsust.github.io/tags/ckeditor/"/>
     
   </entry>
   
   <entry>
     <title>Min Stack</title>
-    <link href="https://www.mahfuz.info/2021/05/24/min-stack/"/>
-    <id>https://www.mahfuz.info/2021/05/24/min-stack/</id>
+    <link href="https://mahfuzsust.github.io/2021/05/24/min-stack/"/>
+    <id>https://mahfuzsust.github.io/2021/05/24/min-stack/</id>
     <published>2021-05-24T07:03:23.000Z</published>
     <updated>2026-12-06T05:08:01.156Z</updated>
     
@@ -247,21 +247,21 @@ Implement the MinStack class:
     
     
     
-    <category term="Leetcode" scheme="https://www.mahfuz.info/categories/Leetcode/"/>
+    <category term="Leetcode" scheme="https://mahfuzsust.github.io/categories/Leetcode/"/>
     
     
-    <category term="algorithm" scheme="https://www.mahfuz.info/tags/algorithm/"/>
+    <category term="algorithm" scheme="https://mahfuzsust.github.io/tags/algorithm/"/>
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="stack" scheme="https://www.mahfuz.info/tags/stack/"/>
+    <category term="stack" scheme="https://mahfuzsust.github.io/tags/stack/"/>
     
   </entry>
   
   <entry>
     <title>Convert Sorted Array to Binary Search Tree</title>
-    <link href="https://www.mahfuz.info/2021/05/23/convert-sorted-array-to-binary-search-tree/"/>
-    <id>https://www.mahfuz.info/2021/05/23/convert-sorted-array-to-binary-search-tree/</id>
+    <link href="https://mahfuzsust.github.io/2021/05/23/convert-sorted-array-to-binary-search-tree/"/>
+    <id>https://mahfuzsust.github.io/2021/05/23/convert-sorted-array-to-binary-search-tree/</id>
     <published>2021-05-23T10:17:42.000Z</published>
     <updated>2026-12-06T05:08:01.155Z</updated>
     
@@ -276,21 +276,21 @@ Input: nums = [-10,-3,0,</summary>
     
     
     
-    <category term="Leetcode" scheme="https://www.mahfuz.info/categories/Leetcode/"/>
+    <category term="Leetcode" scheme="https://mahfuzsust.github.io/categories/Leetcode/"/>
     
     
-    <category term="algorithm" scheme="https://www.mahfuz.info/tags/algorithm/"/>
+    <category term="algorithm" scheme="https://mahfuzsust.github.io/tags/algorithm/"/>
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="binary-search-tree" scheme="https://www.mahfuz.info/tags/binary-search-tree/"/>
+    <category term="binary-search-tree" scheme="https://mahfuzsust.github.io/tags/binary-search-tree/"/>
     
   </entry>
   
   <entry>
     <title>Fibonacci Number</title>
-    <link href="https://www.mahfuz.info/2021/05/23/fibonacci-number/"/>
-    <id>https://www.mahfuz.info/2021/05/23/fibonacci-number/</id>
+    <link href="https://mahfuzsust.github.io/2021/05/23/fibonacci-number/"/>
+    <id>https://mahfuzsust.github.io/2021/05/23/fibonacci-number/</id>
     <published>2021-05-23T03:58:19.000Z</published>
     <updated>2026-12-06T05:08:01.156Z</updated>
     
@@ -307,21 +307,21 @@ Input: n = 2 Outp</summary>
     
     
     
-    <category term="Leetcode" scheme="https://www.mahfuz.info/categories/Leetcode/"/>
+    <category term="Leetcode" scheme="https://mahfuzsust.github.io/categories/Leetcode/"/>
     
     
-    <category term="algorithm" scheme="https://www.mahfuz.info/tags/algorithm/"/>
+    <category term="algorithm" scheme="https://mahfuzsust.github.io/tags/algorithm/"/>
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="fibonacci" scheme="https://www.mahfuz.info/tags/fibonacci/"/>
+    <category term="fibonacci" scheme="https://mahfuzsust.github.io/tags/fibonacci/"/>
     
   </entry>
   
   <entry>
     <title>Climbing Stairs</title>
-    <link href="https://www.mahfuz.info/2021/05/23/climbing-stairs/"/>
-    <id>https://www.mahfuz.info/2021/05/23/climbing-stairs/</id>
+    <link href="https://mahfuzsust.github.io/2021/05/23/climbing-stairs/"/>
+    <id>https://mahfuzsust.github.io/2021/05/23/climbing-stairs/</id>
     <published>2021-05-23T03:48:13.000Z</published>
     <updated>2026-12-06T05:08:01.155Z</updated>
     
@@ -345,21 +345,21 @@ Explanation: There are three ways to cli</summary>
     
     
     
-    <category term="Leetcode" scheme="https://www.mahfuz.info/categories/Leetcode/"/>
+    <category term="Leetcode" scheme="https://mahfuzsust.github.io/categories/Leetcode/"/>
     
     
-    <category term="algorithm" scheme="https://www.mahfuz.info/tags/algorithm/"/>
+    <category term="algorithm" scheme="https://mahfuzsust.github.io/tags/algorithm/"/>
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="fibonacci" scheme="https://www.mahfuz.info/tags/fibonacci/"/>
+    <category term="fibonacci" scheme="https://mahfuzsust.github.io/tags/fibonacci/"/>
     
   </entry>
   
   <entry>
     <title>Log everyday in google spreadsheet</title>
-    <link href="https://www.mahfuz.info/2021/03/24/log-everyday-in-google-spreadsheet/"/>
-    <id>https://www.mahfuz.info/2021/03/24/log-everyday-in-google-spreadsheet/</id>
+    <link href="https://mahfuzsust.github.io/2021/03/24/log-everyday-in-google-spreadsheet/"/>
+    <id>https://mahfuzsust.github.io/2021/03/24/log-everyday-in-google-spreadsheet/</id>
     <published>2021-03-24T03:16:13.000Z</published>
     <updated>2026-12-06T05:08:01.156Z</updated>
     
@@ -373,16 +373,16 @@ To solve</summary>
     
     
     
-    <category term="app script" scheme="https://www.mahfuz.info/tags/app-script/"/>
+    <category term="app script" scheme="https://mahfuzsust.github.io/tags/app-script/"/>
     
-    <category term="spreadsheet" scheme="https://www.mahfuz.info/tags/spreadsheet/"/>
+    <category term="spreadsheet" scheme="https://mahfuzsust.github.io/tags/spreadsheet/"/>
     
   </entry>
   
   <entry>
     <title>Kafka server setup</title>
-    <link href="https://www.mahfuz.info/2021/03/08/kafka-server-setup/"/>
-    <id>https://www.mahfuz.info/2021/03/08/kafka-server-setup/</id>
+    <link href="https://mahfuzsust.github.io/2021/03/08/kafka-server-setup/"/>
+    <id>https://mahfuzsust.github.io/2021/03/08/kafka-server-setup/</id>
     <published>2021-03-08T12:24:34.000Z</published>
     <updated>2026-12-06T05:08:01.156Z</updated>
     
@@ -482,14 +482,14 @@ setProperty(){
     
     
     
-    <category term="kafka" scheme="https://www.mahfuz.info/tags/kafka/"/>
+    <category term="kafka" scheme="https://mahfuzsust.github.io/tags/kafka/"/>
     
   </entry>
   
   <entry>
     <title>How to implement cache in Java</title>
-    <link href="https://www.mahfuz.info/2020/08/25/how-to-implement-cache-in-java/"/>
-    <id>https://www.mahfuz.info/2020/08/25/how-to-implement-cache-in-java/</id>
+    <link href="https://mahfuzsust.github.io/2020/08/25/how-to-implement-cache-in-java/"/>
+    <id>https://mahfuzsust.github.io/2020/08/25/how-to-implement-cache-in-java/</id>
     <published>2020-08-25T10:45:43.000Z</published>
     <updated>2026-12-06T05:13:01.721Z</updated>
     
@@ -508,19 +508,19 @@ Types:
     
     
     
-    <category term="Java" scheme="https://www.mahfuz.info/categories/Java/"/>
+    <category term="Java" scheme="https://mahfuzsust.github.io/categories/Java/"/>
     
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="cache" scheme="https://www.mahfuz.info/tags/cache/"/>
+    <category term="cache" scheme="https://mahfuzsust.github.io/tags/cache/"/>
     
   </entry>
   
   <entry>
     <title>Find pair of numbers in an array with a given sum</title>
-    <link href="https://www.mahfuz.info/2020/08/21/find-pair-of-numbers-in-an-array-with-a-given-sum/"/>
-    <id>https://www.mahfuz.info/2020/08/21/find-pair-of-numbers-in-an-array-with-a-given-sum/</id>
+    <link href="https://mahfuzsust.github.io/2020/08/21/find-pair-of-numbers-in-an-array-with-a-given-sum/"/>
+    <id>https://mahfuzsust.github.io/2020/08/21/find-pair-of-numbers-in-an-array-with-a-given-sum/</id>
     <published>2020-08-21T11:16:21.000Z</published>
     <updated>2026-12-06T05:08:01.156Z</updated>
     
@@ -534,21 +534,21 @@ If the numbers are sorted then we can get easily with the complexity of O(n). Th
     
     
     
-    <category term="Leetcode" scheme="https://www.mahfuz.info/categories/Leetcode/"/>
+    <category term="Leetcode" scheme="https://mahfuzsust.github.io/categories/Leetcode/"/>
     
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="array" scheme="https://www.mahfuz.info/tags/array/"/>
+    <category term="array" scheme="https://mahfuzsust.github.io/tags/array/"/>
     
-    <category term="number theory" scheme="https://www.mahfuz.info/tags/number-theory/"/>
+    <category term="number theory" scheme="https://mahfuzsust.github.io/tags/number-theory/"/>
     
   </entry>
   
   <entry>
     <title>HashMap Implementation for Java</title>
-    <link href="https://www.mahfuz.info/2020/08/18/hashmap-implementation-for-java/"/>
-    <id>https://www.mahfuz.info/2020/08/18/hashmap-implementation-for-java/</id>
+    <link href="https://mahfuzsust.github.io/2020/08/18/hashmap-implementation-for-java/"/>
+    <id>https://mahfuzsust.github.io/2020/08/18/hashmap-implementation-for-java/</id>
     <published>2020-08-18T11:18:27.000Z</published>
     <updated>2026-12-06T05:08:01.156Z</updated>
     
@@ -559,19 +559,19 @@ The benefit of using this data structure is faster data retrieval. It has data a
     
     
     
-    <category term="Java" scheme="https://www.mahfuz.info/categories/Java/"/>
+    <category term="Java" scheme="https://mahfuzsust.github.io/categories/Java/"/>
     
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="hashmap" scheme="https://www.mahfuz.info/tags/hashmap/"/>
+    <category term="hashmap" scheme="https://mahfuzsust.github.io/tags/hashmap/"/>
     
   </entry>
   
   <entry>
     <title>Product of Array Except Self</title>
-    <link href="https://www.mahfuz.info/2020/08/16/product-of-array-except-self/"/>
-    <id>https://www.mahfuz.info/2020/08/16/product-of-array-except-self/</id>
+    <link href="https://mahfuzsust.github.io/2020/08/16/product-of-array-except-self/"/>
+    <id>https://mahfuzsust.github.io/2020/08/16/product-of-array-except-self/</id>
     <published>2020-08-16T11:23:19.000Z</published>
     <updated>2026-12-06T05:08:01.157Z</updated>
     
@@ -591,12 +591,12 @@ Let’s start with a brute-force solution.</summary>
     
     
     
-    <category term="Leetcode" scheme="https://www.mahfuz.info/categories/Leetcode/"/>
+    <category term="Leetcode" scheme="https://mahfuzsust.github.io/categories/Leetcode/"/>
     
     
-    <category term="java" scheme="https://www.mahfuz.info/tags/java/"/>
+    <category term="java" scheme="https://mahfuzsust.github.io/tags/java/"/>
     
-    <category term="array" scheme="https://www.mahfuz.info/tags/array/"/>
+    <category term="array" scheme="https://mahfuzsust.github.io/tags/array/"/>
     
   </entry>
   
