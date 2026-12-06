@@ -23,9 +23,7 @@ pretty_urls:
 # Directory
 source_dir: source
 public_dir: public
-tag_dir: tags
 archive_dir: archives
-category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
@@ -101,27 +99,11 @@ sitemap:
   tags: false
   categories: false
 
-plugins:
-
-readmeConfig:
-  postsHeader: '## My posts' # headers, support markdown
-  sort: 'desc' # posts display sort: 'desc' or 'acs'. The default option is 'desc'
-  groupType: 'month' # 'month' or 'year' or 'none'. The default option is 'month'
-
 highlight:
   enable: true
   line_number: true
   auto_detect: true
   tab_replace: ''
-
-theme_config:
-  colorscheme: auto
-
-search:
-  path: search.xml
-  field: post
-  content: true
-  format: html
 
 feed:
   enable: true
