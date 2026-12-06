@@ -60,8 +60,23 @@
 }
 
 .project-tagline {
-  margin: 0 0 1rem;
+  margin: 0 0 0.35rem;
   color: var(--text-muted);
+}
+
+.project-package {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.project-package a {
+  font-weight: 500;
+}
+
+.meta-sep {
+  margin-inline: 0.35rem;
+  opacity: 0.6;
 }
 
 .project-entry h3 {
