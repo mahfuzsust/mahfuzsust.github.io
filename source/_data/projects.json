@@ -1,13 +1,61 @@
 [
   {
+    "name": "datelib",
+    "url": "https://github.com/mahfuzsust/datelib",
+    "npm": "https://www.npmjs.com/package/datelib",
+    "npmWeeklyDownloads": 34,
+    "tagline": "Node.js helpers for JavaScript date handling beyond the built-in `Date` API.",
+    "problem": "Common date parsing, formatting, and manipulation patterns are easy to get wrong when reimplemented in every project.",
+    "stack": ["JavaScript", "Node.js", "npm"],
+    "decisions": "Small, focused API surface published as an npm package for reuse across scripts and services.",
+    "status": "Published on npm"
+  },
+  {
+    "name": "LinkedList",
+    "url": "https://github.com/mahfuzsust/linkedlist",
+    "npm": "https://www.npmjs.com/package/LinkedList",
+    "npmWeeklyDownloads": 13,
+    "tagline": "Linked list data structure for JavaScript.",
+    "problem": "Algorithms and interviews often need a list with efficient head insertion — arrays alone are awkward for that shape.",
+    "stack": ["JavaScript", "Node.js", "npm"],
+    "decisions": "Classic linked-list operations packaged for Node and browser consumers via npm.",
+    "status": "Published on npm"
+  },
+  {
+    "name": "objectree",
+    "url": "https://github.com/mahfuzsust/objectree",
+    "npm": "https://www.npmjs.com/package/objectree",
+    "npmWeeklyDownloads": 15,
+    "tagline": "Turn plain JavaScript or JSON objects into a navigable tree.",
+    "problem": "Nested objects are hard to traverse and update when you need path-style access similar to a file tree.",
+    "stack": ["JavaScript", "Node.js", "npm"],
+    "decisions": "Tree wrapper around object graphs so paths can be read and updated without deep manual recursion.",
+    "status": "Published on npm"
+  },
+  {
+    "name": "dotfiles",
+    "url": "https://github.com/mahfuzsust/dotfiles",
+    "tagline": "Personal macOS dev environment — Homebrew, shell, Git, and app configs in one repo.",
+    "problem": "A new machine or reinstall should not mean rediscovering every tool, alias, and setting by hand.",
+    "stack": ["Shell", "Homebrew", "Fish", "Git"],
+    "decisions": "Declarative setup with an install script so the same environment can be reproduced from a single clone.",
+    "status": "Personal tooling"
+  },
+  {
+    "name": "taskwarrior-obsidian",
+    "url": "https://github.com/mahfuzsust/taskwarrior-obsidian",
+    "tagline": "Sync tasks between Taskwarrior and Obsidian.",
+    "problem": "Tasks live in Taskwarrior for CLI workflows, but notes and context often belong in Obsidian — keeping both in sync manually does not scale.",
+    "stack": ["Taskwarrior", "Obsidian"],
+    "decisions": "Bridge the two systems so task state and note-backed workflows can stay aligned.",
+    "status": "Utility"
+  },
+  {
     "name": "PassBook",
     "url": "https://github.com/mahfuzsust/passbook",
     "tagline": "Terminal-based password manager written in Go.",
     "problem": "Store and retrieve credentials locally without a heavy GUI or cloud lock-in.",
-    "stack": [
-      "Go",
-      "Terminal UI"
-    ],
+    "stack": ["Go", "Terminal UI"],
     "decisions": "Keeps secrets on disk with a simple CLI workflow — optimized for personal use rather than team sharing.",
     "status": "Maintained"
   },
@@ -16,10 +64,7 @@
     "url": "https://github.com/mahfuzsust/springboot-microservice",
     "tagline": "Spring Boot microservice starter layout.",
     "problem": "A repeatable skeleton for JVM services with common structure and dependencies.",
-    "stack": [
-      "Java",
-      "Spring Boot"
-    ],
+    "stack": ["Java", "Spring Boot"],
     "decisions": "Focuses on project structure and conventions that transfer across services, not feature breadth.",
     "status": "Template"
   }
