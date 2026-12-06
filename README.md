@@ -1,11 +1,8 @@
 # mahfuzsust.github.io
 
-Personal site and engineering blog for [Mahfuzur Rahman](https://www.mahfuz.info/), built with [Hexo](https://hexo.io/) and the custom **`leedom`** theme in `themes/leedom/`.
+Personal site and engineering blog for [Mahfuzur Rahman](https://mahfuzsust.github.io/), built with [Hexo](https://hexo.io/) and the custom **`leedom`** theme in `themes/leedom/`.
 
-Live URLs:
-
-- https://www.mahfuz.info (custom domain via `source/CNAME`)
-- https://mahfuzsust.github.io
+Live URL: https://mahfuzsust.github.io
 
 ## Repository layout
 
@@ -19,7 +16,7 @@ Live URLs:
 | `_config.yml` | Hexo site configuration |
 | `public/` | Local build output (gitignored) |
 
-Post URLs stay stable: `https://www.mahfuz.info/:year/:month/:day/:title/` (see `permalink` in `_config.yml`).
+Post URLs: `https://mahfuzsust.github.io/:year/:month/:day/:title/` (see `permalink` in `_config.yml`).
 
 ## Prerequisites
 

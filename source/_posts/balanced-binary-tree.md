@@ -12,7 +12,7 @@ date: 2021-08-05 10:38:00
 
 ![Binary Search Tree](https://miro.medium.com/max/2000/1*ic9Ou8ZXZeiADVCXpOaKIw.jpeg)
 
-In our previous post([Binary Search Tree](https://www.mahfuz.info/2021/07/27/binary-search-tree/)), we have discussed binary search trees. We have checked out the insertion, deletion, and find operation for a BST.
+In our previous post([Binary Search Tree](https://mahfuzsust.github.io/2021/07/27/binary-search-tree/)), we have discussed binary search trees. We have checked out the insertion, deletion, and find operation for a BST.
 
 In the best-case scenario, BST can provide O(log n) complexity but in the worst-case scenario, this gives us O(n) complexity. The worst-case can happen if the input data is sorted in any order. To prevent the worst case, there are extensions that can help us maintain the binary tree balanced and get the best outcome. Some of them are,
 
