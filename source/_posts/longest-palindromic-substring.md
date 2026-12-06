@@ -1,5 +1,6 @@
 ---
 title: Longest Palindromic Substring
+date: 2023-10-15 12:00:00
 tags:
   - algorithm
   - java

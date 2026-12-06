@@ -1,16 +1,26 @@
-[   {
-      "name":"Collab",
-      "url":"https://github.com/mahfuzsust/passbook",
-      "desc":"Real-time collaborative editor"
-    },
-    {
-       "name":"passbook",
-       "url":"https://github.com/mahfuzsust/passbook",
-       "desc":"Simple password storage application"
-    },
-    {
-       "name":"SpringBoot Microservice",
-       "url":"https://github.com/mahfuzsust/springboot-microservice",
-       "desc":"SpringBoot microservice template"
-    }
+[
+  {
+    "name": "PassBook",
+    "url": "https://github.com/mahfuzsust/passbook",
+    "tagline": "Terminal-based password manager written in Go.",
+    "problem": "Store and retrieve credentials locally without a heavy GUI or cloud lock-in.",
+    "stack": [
+      "Go",
+      "Terminal UI"
+    ],
+    "decisions": "Keeps secrets on disk with a simple CLI workflow — optimized for personal use rather than team sharing.",
+    "status": "Maintained"
+  },
+  {
+    "name": "springboot-microservice",
+    "url": "https://github.com/mahfuzsust/springboot-microservice",
+    "tagline": "Spring Boot microservice starter layout.",
+    "problem": "A repeatable skeleton for JVM services with common structure and dependencies.",
+    "stack": [
+      "Java",
+      "Spring Boot"
+    ],
+    "decisions": "Focuses on project structure and conventions that transfer across services, not feature breadth.",
+    "status": "Template"
+  }
 ]

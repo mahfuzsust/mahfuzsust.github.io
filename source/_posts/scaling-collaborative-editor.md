@@ -1,5 +1,6 @@
 ---
 title: Scale a real-time collaborative editor
+featured: true
 date: 2021-07-06 11:43:10
 tags:
   - socket

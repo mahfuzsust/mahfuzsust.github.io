@@ -3,10 +3,10 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Read / Write
-subtitle: ''
-description: 'Personal blog'
-keywords: 'mahfuz,software,development,java,programming'
+title: Mahfuzur Rahman
+subtitle: Senior Backend Engineer
+description: 'Engineering notes on backend systems, distributed architecture, and software design by Mahfuzur Rahman.'
+keywords: 'backend engineering,distributed systems,software architecture,Go,Java,AWS,Mahfuzur Rahman'
 author: Mahfuzur Rahman
 language: en
 timezone: 'Europe/Berlin'
@@ -51,7 +51,7 @@ future: true
 # order_by: Posts order. (Order by date descending by default)
 index_generator:
   path: ''
-  per_page: 10
+  per_page: 0
   order_by: -date
 
 # Category & Tag
@@ -108,8 +108,14 @@ readmeConfig:
   sort: 'desc' # posts display sort: 'desc' or 'acs'. The default option is 'desc'
   groupType: 'month' # 'month' or 'year' or 'none'. The default option is 'month'
 
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: true
+  tab_replace: ''
+
 theme_config:
-  colorscheme: dark
+  colorscheme: auto
 
 search:
   path: search.xml

@@ -1,5 +1,6 @@
 ---
 title: Design a job scheduler
+featured: true
 date: 2021-07-12 10:41:52
 tags:
   - scheduler
