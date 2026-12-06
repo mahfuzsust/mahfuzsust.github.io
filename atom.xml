@@ -6,7 +6,7 @@
   <link href="https://mahfuzsust.github.io/atom.xml" rel="self"/>
   
   <link href="https://mahfuzsust.github.io/"/>
-  <updated>2026-12-06T06:17:37.653Z</updated>
+  <updated>2026-12-06T08:39:40.853Z</updated>
   <id>https://mahfuzsust.github.io/</id>
   
   <author>
@@ -15,6 +15,31 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Migrating 25 billion records from Aurora MySQL to DynamoDB cost-effectively</title>
+    <link href="https://mahfuzsust.github.io/2026/12/06/migrate-aurora-mysql-to-dynamodb/"/>
+    <id>https://mahfuzsust.github.io/2026/12/06/migrate-aurora-mysql-to-dynamodb/</id>
+    <published>2026-12-06T11:00:00.000Z</published>
+    <updated>2026-12-06T08:39:40.853Z</updated>
+    
+    
+    <summary type="html">S3-backed full load and CDC from Aurora MySQL to DynamoDB at billion-row scale without hammering production.</summary>
+    
+    
+    
+    <category term="System design" scheme="https://mahfuzsust.github.io/categories/System-design/"/>
+    
+    
+    <category term="aws" scheme="https://mahfuzsust.github.io/tags/aws/"/>
+    
+    <category term="dynamodb" scheme="https://mahfuzsust.github.io/tags/dynamodb/"/>
+    
+    <category term="aurora" scheme="https://mahfuzsust.github.io/tags/aurora/"/>
+    
+    <category term="migration" scheme="https://mahfuzsust.github.io/tags/migration/"/>
+    
+  </entry>
   
   <entry>
     <title>Longest Palindromic Substring</title>

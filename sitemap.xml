@@ -2,6 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://mahfuzsust.github.io/2026/12/06/migrate-aurora-mysql-to-dynamodb/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+  </url>
+  
+  <url>
     <loc>https://mahfuzsust.github.io/2021/03/24/log-everyday-in-google-spreadsheet/</loc>
     
     <lastmod>2026-12-06</lastmod>
@@ -23,14 +30,14 @@
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/2020/08/16/product-of-array-except-self/</loc>
+    <loc>https://mahfuzsust.github.io/2021/07/06/scaling-collaborative-editor/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/2021/07/06/scaling-collaborative-editor/</loc>
+    <loc>https://mahfuzsust.github.io/2020/08/16/product-of-array-except-self/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
@@ -58,7 +65,7 @@
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/2021/05/23/convert-sorted-array-to-binary-search-tree/</loc>
+    <loc>https://mahfuzsust.github.io/2021/05/23/fibonacci-number/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
@@ -72,14 +79,7 @@
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/2021/05/23/fibonacci-number/</loc>
-    
-    <lastmod>2026-12-06</lastmod>
-    
-  </url>
-  
-  <url>
-    <loc>https://mahfuzsust.github.io/2021/05/23/climbing-stairs/</loc>
+    <loc>https://mahfuzsust.github.io/2021/05/23/convert-sorted-array-to-binary-search-tree/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
@@ -87,6 +87,13 @@
   
   <url>
     <loc>https://mahfuzsust.github.io/2021/07/27/binary-search-tree/</loc>
+    
+    <lastmod>2026-12-06</lastmod>
+    
+  </url>
+  
+  <url>
+    <loc>https://mahfuzsust.github.io/2021/05/23/climbing-stairs/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
@@ -121,14 +128,14 @@
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/projects/</loc>
+    <loc>https://mahfuzsust.github.io/writing/</loc>
     
     <lastmod>2026-12-06</lastmod>
     
   </url>
   
   <url>
-    <loc>https://mahfuzsust.github.io/writing/</loc>
+    <loc>https://mahfuzsust.github.io/projects/</loc>
     
     <lastmod>2026-12-06</lastmod>
     

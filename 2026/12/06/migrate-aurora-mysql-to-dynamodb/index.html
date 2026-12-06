@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>Migrating 25 billion records from Aurora MySQL to DynamoDB cost-effectively · Mahfuzur Rahman</title>
+  <meta name="description" content="S3-backed full load and CDC from Aurora MySQL to DynamoDB at billion-row scale without hammering production.">
+  
+  <meta name="keywords" content="backend engineering,distributed systems,software architecture,Go,Java,AWS,Mahfuzur Rahman">
+  
+  <meta name="author" content="Mahfuzur Rahman">
+  <link rel="canonical" href="https://mahfuzsust.github.io/2026/12/06/migrate-aurora-mysql-to-dynamodb/">
+  <meta property="og:title" content="Migrating 25 billion records from Aurora MySQL to DynamoDB cost-effectively · Mahfuzur Rahman">
+  <meta property="og:description" content="S3-backed full load and CDC from Aurora MySQL to DynamoDB at billion-row scale without hammering production.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mahfuzsust.github.io/2026/12/06/migrate-aurora-mysql-to-dynamodb/">
+  <meta property="og:site_name" content="Mahfuzur Rahman">
+  <meta property="og:image" content="https://mahfuzsust.github.io/favicon.svg">
+  
+  <meta property="article:published_time" content="2026-12-06T11:00:00.000Z">
+  
+  <meta property="article:modified_time" content="2026-12-06T08:39:40.853Z">
+  
+  
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Migrating 25 billion records from Aurora MySQL to DynamoDB cost-effectively · Mahfuzur Rahman">
+  <meta name="twitter:description" content="S3-backed full load and CDC from Aurora MySQL to DynamoDB at billion-row scale without hammering production.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="/atom.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/site.css">
+
+  
+  
+<link rel="stylesheet" href="/css/article.css">
+
+  
+<meta name="generator" content="Hexo 5.4.0"></head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">Mahfuzur Rahman</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        
+        <li>
+          <a href="/">
+            Home
+          </a>
+        </li>
+        
+        <li>
+          <a href="/writing/">
+            Writing
+          </a>
+        </li>
+        
+        <li>
+          <a href="/projects/">
+            Projects
+          </a>
+        </li>
+        
+        <li>
+          <a href="/about/">
+            About
+          </a>
+        </li>
+        
+      </ul>
+      <div class="nav-social">
+        <a href="https://github.com/mahfuzsust" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahfuzsust/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </nav>
+  </div>
+</header>
+  <main id="main-content" class="site-main">
+    <article class="article-page">
+  <header class="article-header">
+    <p class="article-eyebrow">Distributed Systems &amp; Architecture</p>
+    <h1 class="article-title">Migrating 25 billion records from Aurora MySQL to DynamoDB cost-effectively</h1>
+    <div class="article-meta">
+      <time datetime="2026-12-06T11:00:00.000Z">Published December 6th, 2026</time>
+      
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <time datetime="2026-12-06T08:39:40.853Z">Updated December 6th, 2026</time>
+      
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>15 min read</span>
+    </div>
+    
+    <p class="article-categories">
+      
+      <span class="tag-pill tag-pill-muted">System design</span>
+      
+    </p>
+    
+  </header>
+
+  <div class="article-layout">
+    <aside class="article-toc" id="article-toc" aria-label="Table of contents" hidden>
+      <p class="toc-title">On this page</p>
+      <nav id="toc-nav"></nav>
+    </aside>
+    <div class="article-body prose" id="article-content">
+      <p>Migrating billions of records from a relational database to a NoSQL database is not always straightforward. Especially when the source database is a production system, there are several things to consider:</p>
+<ul>
+<li>How can we migrate billions of records without impacting production traffic?</li>
+<li>How can we minimize the migration cost?</li>
+<li>How can we keep the target database synchronized while the initial migration is running?</li>
+<li>How can we avoid paying for billions of individual write operations?</li>
+</ul>
+<p>Recently, we worked on migrating around <strong>25 billion records from Amazon Aurora MySQL to Amazon DynamoDB</strong>.</p>
+<p>Instead of using AWS DMS to migrate directly from Aurora to DynamoDB, we used an intermediate S3-based approach.</p>
+<p>This turned out to be significantly more cost-effective and allowed us to isolate the initial full-load operation from the production database.</p>
+<p>The interesting part was that the average item size was only around 70 bytes. At this scale, the difference between individual DynamoDB writes and native bulk import becomes substantial.</p>
+<h2 id="The-approach"><a href="#The-approach" class="headerlink" title="The approach"></a>The approach</h2><p>We divided the migration into two major phases:</p>
+<ol>
+<li>Initial full load using Amazon S3.</li>
+<li>Change Data Capture (CDC) from the production database.</li>
+</ol>
+<p>The architecture looked something like this:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">    Production  Aurora  MySQL</span><br><span class="line">    -------------------------</span><br><span class="line">      |                   |</span><br><span class="line">      |                   |</span><br><span class="line">DB Snapshot        Binlog checkpoint</span><br><span class="line">      |            SHOW MASTER STATUS</span><br><span class="line">      |                   |</span><br><span class="line">      v                   |</span><br><span class="line">Restored DB Instance      |</span><br><span class="line">      |                   |</span><br><span class="line">      v                   |</span><br><span class="line">AWS DMS (Full Load)       |</span><br><span class="line">      |                   |</span><br><span class="line">      v                   |</span><br><span class="line">Amazon S3 (CSV + GZIP)    |</span><br><span class="line">      |                   |</span><br><span class="line">      v                   |</span><br><span class="line">DynamoDB Import           |</span><br><span class="line">      |                   |</span><br><span class="line">      v                   v</span><br><span class="line">DynamoDB Table  &lt;---  AWS DMS CDC</span><br></pre></td></tr></table></figure>
+
+<p>The important distinction is that the initial full load and CDC did not use the same database instance.</p>
+<p>The restored snapshot instance was used for the full load, while CDC read ongoing changes from the original production database.</p>
+<p>Let’s go through the individual steps.</p>
+<h2 id="1-Create-a-database-instance-from-a-production-snapshot"><a href="#1-Create-a-database-instance-from-a-production-snapshot" class="headerlink" title="1. Create a database instance from a production snapshot"></a>1. Create a database instance from a production snapshot</h2><p>The first thing we wanted to avoid was running a full-table scan against the production database.</p>
+<p>With 25 billion records, a full load could generate a considerable amount of read I/O and put additional pressure on the database.</p>
+<p>Even if the database could handle the additional workload, we didn’t want the migration to compete with production traffic for resources.</p>
+<p>Instead, we created a snapshot of the production Aurora database and restored it as a separate database instance.</p>
+<p>This gave us an isolated copy of production data that could be used for the initial migration.</p>
+<p>The advantages were:</p>
+<ul>
+<li>No DMS full-load queries running against the production database.</li>
+<li>No additional full-scan workload competing with production queries.</li>
+<li>Freedom to optimize the migration process without worrying about application traffic.</li>
+<li>Ability to run and restart migration jobs independently.</li>
+</ul>
+<p>This was particularly important because the migration involved billions of records and was not something that would finish in a few minutes.</p>
+<h2 id="2-Capture-the-binlog-checkpoint"><a href="#2-Capture-the-binlog-checkpoint" class="headerlink" title="2. Capture the binlog checkpoint"></a>2. Capture the binlog checkpoint</h2><p>Before starting CDC, we needed to identify the MySQL binlog position from which DMS should start reading changes.</p>
+<p>For this, we ran the following command against the production database:</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SHOW</span> MASTER STATUS;</span><br></pre></td></tr></table></figure>
+
+<p>It returns information such as:</p>
+<ul>
+<li><code>File</code>: Current binary log filename.</li>
+<li><code>Position</code>: Current position within the binary log.</li>
+</ul>
+<p>We used this information as the CDC starting checkpoint associated with the snapshot.</p>
+<p>This was important because the initial snapshot represented a particular point in time, but production data continued to change while the full-load and import operations were running.</p>
+<p>The CDC task needed to start from the correct binlog position to capture those changes.</p>
+<p>Without the correct checkpoint, there could be missing changes or inconsistent data between the initial snapshot and the production database.</p>
+<p>One important consideration here is that the binlog checkpoint must be aligned with the logical point in time represented by the snapshot. Simply running <code>SHOW MASTER STATUS</code> at an unrelated time is not sufficient to guarantee consistency.</p>
+<h2 id="3-Full-load-from-Aurora-to-S3-using-AWS-DMS"><a href="#3-Full-load-from-Aurora-to-S3-using-AWS-DMS" class="headerlink" title="3. Full load from Aurora to S3 using AWS DMS"></a>3. Full load from Aurora to S3 using AWS DMS</h2><p>Once the restored database instance was available, we configured AWS Database Migration Service (DMS) with:</p>
+<ul>
+<li>Source: Restored Aurora MySQL instance.</li>
+<li>Target: Amazon S3.</li>
+<li>Migration type: Full load.</li>
+<li>Output format: CSV.</li>
+<li>Compression: GZIP.</li>
+<li>Replication instance: <code>dms.c6i.2xlarge</code>.</li>
+</ul>
+<p>DMS extracted the records and wrote them to S3 as compressed CSV files.</p>
+<p>The full-load operation completed in approximately one day.</p>
+<p>The important decision here was using S3 as an intermediate storage layer instead of writing directly to DynamoDB.</p>
+<p>Why?</p>
+<p>Because S3 is a relatively inexpensive storage service, and it allows us to separate data extraction from data ingestion.</p>
+<p>We could complete the expensive database extraction operation independently and then use DynamoDB’s native import functionality to load the data.</p>
+<p>Using GZIP also significantly reduced the amount of data stored in S3.</p>
+<p>The export stayed in S3 only long enough to run the DynamoDB import and basic checks—we did <strong>not</strong> keep a long-term copy in the bucket.</p>
+<h2 id="4-Import-data-from-S3-to-DynamoDB"><a href="#4-Import-data-from-S3-to-DynamoDB" class="headerlink" title="4. Import data from S3 to DynamoDB"></a>4. Import data from S3 to DynamoDB</h2><p>After the full load completed, we used DynamoDB’s native <strong>Import from S3</strong> functionality.</p>
+<p>This is one of the most important parts of the approach.</p>
+<p>DynamoDB supports importing data directly from S3 in CSV, DynamoDB JSON, and Amazon Ion formats. GZIP-compressed CSV is supported as well.</p>
+<p>There is no need to build an application that reads every record from S3 and writes it individually to DynamoDB.</p>
+<p>The advantages are:</p>
+<ul>
+<li>No need to provision write capacity for the initial import.</li>
+<li>No need to manage workers or parallel write operations.</li>
+<li>No need to build a custom ingestion application.</li>
+<li>AWS manages the bulk import operation.</li>
+<li>Import pricing is based on the uncompressed source data size rather than individual write request units.</li>
+</ul>
+<p>For billions of records, avoiding individual write operations can make a substantial difference in cost.</p>
+<p>Instead of paying for billions of DynamoDB writes, we pay for the amount of uncompressed data being imported.</p>
+<p>This is the main reason we preferred this approach over direct DMS-to-DynamoDB full load.</p>
+<h2 id="5-Start-CDC-from-the-production-database"><a href="#5-Start-CDC-from-the-production-database" class="headerlink" title="5. Start CDC from the production database"></a>5. Start CDC from the production database</h2><p>The initial import only represents a snapshot of the database at a particular point in time.</p>
+<p>Production data continues to change while the migration is running.</p>
+<p>We still need a way to capture those changes and apply them to DynamoDB.</p>
+<p>For this, we used AWS DMS Change Data Capture (CDC).</p>
+<p>Unlike the full-load task, CDC used the original production Aurora MySQL database as its source.</p>
+<p>The CDC replication instance was <code>dms.c6i.large</code>.</p>
+<p>The CDC task reads changes from the production MySQL binlog and applies them to DynamoDB.</p>
+<p>The flow was:</p>
+<ol>
+<li>Capture the binlog checkpoint using <code>SHOW MASTER STATUS</code> in production.</li>
+<li>Perform the initial full load from the restored snapshot instance.</li>
+<li>Export the full dataset to S3.</li>
+<li>Import the data into DynamoDB.</li>
+<li>Start CDC against the production database using the captured binlog checkpoint.</li>
+</ol>
+<p>This allowed us to keep the initial bulk migration and ongoing replication independent.</p>
+<p>The restored database was used only for the initial full load, while CDC captured subsequent production changes.</p>
+<p>The production database was not subjected to the 25-billion-record full scan. Its role in the migration was limited to providing the binlog changes needed for CDC.</p>
+<p>One thing to keep in mind is binlog retention. The required binlog files must remain available until CDC has consumed them. For a migration of this size, it is important to monitor CDC lag and ensure that the binlog retention period is sufficient.</p>
+<h2 id="Why-not-migrate-directly-from-Aurora-to-DynamoDB"><a href="#Why-not-migrate-directly-from-Aurora-to-DynamoDB" class="headerlink" title="Why not migrate directly from Aurora to DynamoDB?"></a>Why not migrate directly from Aurora to DynamoDB?</h2><p>AWS DMS supports direct migration from Aurora MySQL to DynamoDB.</p>
+<p>It is a perfectly reasonable approach for smaller migrations.</p>
+<p>However, when dealing with 25 billion records, the cost of individual writes becomes an important consideration.</p>
+<p>Let’s compare the two approaches.</p>
+<h3 id="Direct-DMS-to-DynamoDB"><a href="#Direct-DMS-to-DynamoDB" class="headerlink" title="Direct DMS to DynamoDB"></a>Direct DMS to DynamoDB</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Aurora MySQL</span><br><span class="line">     |</span><br><span class="line">     v</span><br><span class="line">   AWS DMS</span><br><span class="line">     |</span><br><span class="line">     | Individual DynamoDB writes</span><br><span class="line">     v</span><br><span class="line">  DynamoDB</span><br></pre></td></tr></table></figure>
+
+<p>In this approach, DMS reads records from Aurora and writes them directly to DynamoDB.</p>
+<p>The main disadvantages for our use case were:</p>
+<ol>
+<li><p><strong>DynamoDB write costs</strong></p>
+<p>Every migrated item consumes write request units. With billions of records, the total cost can become substantial.</p>
+</li>
+<li><p><strong>Write capacity management</strong></p>
+<p>We need to consider DynamoDB write throughput, throttling, parallelism and the time required to complete the migration.</p>
+</li>
+<li><p><strong>Long-running ingestion</strong></p>
+<p>The migration process needs to continuously handle database extraction and target writes together.</p>
+</li>
+<li><p><strong>Less separation of responsibilities</strong></p>
+<p>The extraction and ingestion processes are coupled. If we need to repeat the import, we may need to perform the extraction again.</p>
+</li>
+</ol>
+<h3 id="DMS-to-S3-followed-by-DynamoDB-Import"><a href="#DMS-to-S3-followed-by-DynamoDB-Import" class="headerlink" title="DMS to S3, followed by DynamoDB Import"></a>DMS to S3, followed by DynamoDB Import</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">Aurora MySQL</span><br><span class="line">    |</span><br><span class="line">    v</span><br><span class="line">AWS DMS</span><br><span class="line">    |</span><br><span class="line">    v</span><br><span class="line">Amazon S3 (CSV + GZIP)</span><br><span class="line">    |</span><br><span class="line">    v</span><br><span class="line">DynamoDB Import</span><br><span class="line">    |</span><br><span class="line">    v</span><br><span class="line">DynamoDB</span><br></pre></td></tr></table></figure>
+
+<p>This approach separates the extraction and ingestion processes.</p>
+<p>The major advantages are:</p>
+<ol>
+<li>Native bulk import instead of billions of individual writes.</li>
+<li>No need to provision write capacity for the initial import.</li>
+<li>Cheaper bulk ingestion.</li>
+<li>Short-lived intermediate data in S3 (then removed after import).</li>
+<li>Independent scaling and execution of each phase.</li>
+<li>Production database isolated from the initial full-load workload.</li>
+</ol>
+<p>For our migration, these advantages made the additional S3 step worthwhile.</p>
+<h2 id="Cost-comparison"><a href="#Cost-comparison" class="headerlink" title="Cost comparison"></a>Cost comparison</h2><p>Let’s consider the actual scale of this migration.</p>
+<p>The average item size was approximately 70 bytes, with around 25 billion records.</p>
+<p>That gives us:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Number of records = 25,000,000,000</span><br><span class="line"></span><br><span class="line">Average item size = 70 bytes</span><br><span class="line"></span><br><span class="line">Total data size   = 25,000,000,000 * 70</span><br><span class="line">                  = 1,750,000,000,000 bytes</span><br><span class="line">                  = 1.75 TB (decimal)</span><br></pre></td></tr></table></figure>
+
+<p>For the cost comparison, we’ll use the Frankfurt AWS region (<code>eu-central-1</code>).</p>
+<p>The prices below are illustrative on-demand estimates in USD, before taxes and discounts.</p>
+<h3 id="1-DynamoDB-ingestion-cost"><a href="#1-DynamoDB-ingestion-cost" class="headerlink" title="1. DynamoDB ingestion cost"></a>1. DynamoDB ingestion cost</h3><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Number of records</td>
+<td align="right">25 billion</td>
+</tr>
+<tr>
+<td>Average item size</td>
+<td align="right">70 bytes</td>
+</tr>
+<tr>
+<td>Estimated uncompressed data</td>
+<td align="right">1,750 GB</td>
+</tr>
+<tr>
+<td>DynamoDB on-demand writes</td>
+<td align="right">$0.7625 per million WRUs</td>
+</tr>
+<tr>
+<td>DynamoDB S3 import</td>
+<td align="right">$0.15 per GB (assumption)</td>
+</tr>
+</tbody></table>
+<p><strong>Direct writes to DynamoDB</strong></p>
+<p>DynamoDB standard writes are billed in 1 KB increments.</p>
+<p>Even though each item is only 70 bytes, it still consumes one write request unit.</p>
+<p>Therefore:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Total records = 25,000,000,000</span><br><span class="line"></span><br><span class="line">Cost per million WRUs = $0.7625</span><br><span class="line"></span><br><span class="line">Total cost   = 25,000,000,000 / 1,000,000 * 0.7625</span><br><span class="line">             = $19,062.50</span><br></pre></td></tr></table></figure>
+
+<p><strong>Import from S3</strong></p>
+<p>DynamoDB import pricing is based on the uncompressed size of the source files.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Total data   = 1,750 GB</span><br><span class="line"></span><br><span class="line">Import price = $0.15 per GB</span><br><span class="line"></span><br><span class="line">Total cost   = 1,750 * 0.15</span><br><span class="line">             = $262.50</span><br></pre></td></tr></table></figure>
+
+<p>GZIP reduces the amount of data stored in S3, but does not reduce the uncompressed size used for DynamoDB import billing.</p>
+<h3 id="2-Amazon-S3-cost"><a href="#2-Amazon-S3-cost" class="headerlink" title="2. Amazon S3 cost"></a>2. Amazon S3 cost</h3><p>DMS writes the full-load export to S3 as GZIP-compressed CSV. We pay for <strong>S3 storage</strong> and <strong>request</strong> charges only while the export remains in the bucket. In our case, objects lived there for <strong>about one week</strong>, then we deleted them—we did not retain an archive copy in S3.</p>
+<p>For <code>eu-central-1</code>, the figures below use illustrative on-demand <strong>S3 Standard</strong> rates in USD (see <a target="_blank" rel="noopener" href="https://aws.amazon.com/s3/pricing/">Amazon S3 Pricing</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Uncompressed CSV (import billing basis)</td>
+<td align="right">~1,750 GB</td>
+</tr>
+<tr>
+<td>Assumed GZIP ratio on export</td>
+<td align="right">~4:1 (illustrative)</td>
+</tr>
+<tr>
+<td>Compressed objects in S3</td>
+<td align="right">~438 GB</td>
+</tr>
+<tr>
+<td>S3 Standard storage</td>
+<td align="right">$0.0245 per GB-month</td>
+</tr>
+<tr>
+<td><code>PUT</code> requests (example)</td>
+<td align="right">$0.0055 per 1,000 requests</td>
+</tr>
+</tbody></table>
+<p><strong>Storage (one week, then delete)</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Compressed data in S3 ≈ 1,750 GB / 4 = 437.5 GB</span><br><span class="line"></span><br><span class="line">S3 Standard rate      = $0.0245 per GB-month</span><br><span class="line"></span><br><span class="line">Storage for 7 days    = 437.5 * 0.0245 * (7 / 30)</span><br><span class="line">                      ≈ $2.50</span><br></pre></td></tr></table></figure>
+
+<p>S3 bills storage by GB-month pro-rated to the day; the formula above is illustrative. After import validation, we removed the export prefix so we were not paying for idle multi-terabyte storage afterward.</p>
+<p><strong>Request charges</strong></p>
+<p>DMS creates many objects under the target prefix. Request cost is usually minor next to storage and compute, but it is not zero. As a rough order-of-magnitude example, <strong>one million</strong> <code>PUT</code> requests:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">1,000,000 / 1,000 * $0.0055 = $5.50</span><br></pre></td></tr></table></figure>
+
+<p>In practice, object count depends on DMS file sizing and table layout; use the AWS Pricing Calculator with your expected file count.</p>
+<p><strong>Takeaway:</strong> With a <strong>short retention window</strong> (about a week) and <strong>no secondary copy</strong>, S3 storage for this migration stayed on the order of <strong>a few dollars</strong>—still negligible next to DynamoDB on-demand write cost for the same dataset.</p>
+<h3 id="3-AWS-DMS-cost"><a href="#3-AWS-DMS-cost" class="headerlink" title="3. AWS DMS cost"></a>3. AWS DMS cost</h3><p>The migration used two different DMS replication instances.</p>
+<table>
+<thead>
+<tr>
+<th>Instance</th>
+<th>Purpose</th>
+<th align="right">Runtime</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dms.c6i.2xlarge</code></td>
+<td>Full load from Aurora to S3</td>
+<td align="right">24 hours</td>
+</tr>
+<tr>
+<td><code>dms.c6i.large</code></td>
+<td>CDC from production to DynamoDB</td>
+<td align="right">Ongoing</td>
+</tr>
+</tbody></table>
+<p>The full-load replication instance ran for approximately one day.</p>
+<p>For CDC, the smaller replication instance continued running after the initial import to capture ongoing production changes.</p>
+<p>The cost calculation is:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Full load cost = 24 * hourly price of c6i.2xlarge</span><br><span class="line"></span><br><span class="line">CDC cost = CDC running hours * hourly price of c6i.large</span><br></pre></td></tr></table></figure>
+
+<p>For reference, using the earlier indicative Frankfurt DMS hourly estimates:</p>
+<table>
+<thead>
+<tr>
+<th>Instance</th>
+<th align="right">Hourly estimate</th>
+<th align="right">Runtime</th>
+<th align="right">Estimated cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dms.c6i.2xlarge</code></td>
+<td align="right">€0.813731</td>
+<td align="right">24 hours</td>
+<td align="right">€19.53</td>
+</tr>
+<tr>
+<td><code>dms.c6i.large</code></td>
+<td align="right">€0.203343</td>
+<td align="right">24 hours</td>
+<td align="right">€4.88</td>
+</tr>
+<tr>
+<td><code>dms.c6i.large</code></td>
+<td align="right">€0.203343</td>
+<td align="right">30 days</td>
+<td align="right">€146.41</td>
+</tr>
+</tbody></table>
+<p>The CDC costs are dependent on how long the replication instance remains running.</p>
+<p>AWS DMS also provides allocated storage for replication logs and cached changes. In this migration, the configured storage was 100 GB. This is storage allocation, not instance RAM.</p>
+<p>For reference, the compute specifications are:</p>
+<table>
+<thead>
+<tr>
+<th>Instance</th>
+<th align="right">vCPU</th>
+<th align="right">RAM</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dms.c6i.2xlarge</code></td>
+<td align="right">8</td>
+<td align="right">16 GiB</td>
+</tr>
+<tr>
+<td><code>dms.c6i.large</code></td>
+<td align="right">2</td>
+<td align="right">4 GiB</td>
+</tr>
+</tbody></table>
+<p>The 100 GB storage allocation should be verified against the instance’s included storage allowance before adding any separate storage charge.</p>
+<h3 id="4-Overall-cost-comparison"><a href="#4-Overall-cost-comparison" class="headerlink" title="4. Overall cost comparison"></a>4. Overall cost comparison</h3><p>Combining the initial ingestion, one week of S3 retention (no archive copy), and an illustrative 30-day CDC period:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th align="right">Estimated cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DynamoDB S3 import</td>
+<td align="right">$262.50</td>
+</tr>
+<tr>
+<td>S3 Standard storage (438 GB, 7 days)</td>
+<td align="right">~$2.50</td>
+</tr>
+<tr>
+<td>S3 <code>PUT</code> requests (order-of-magnitude example)</td>
+<td align="right">~$5 (if ~1M PUTs)</td>
+</tr>
+<tr>
+<td>DMS full load</td>
+<td align="right">€19.53</td>
+</tr>
+<tr>
+<td>DMS CDC (30 days)</td>
+<td align="right">€146.41</td>
+</tr>
+</tbody></table>
+<p>The DMS figures are indicative estimates and are shown in EUR, while the DynamoDB figures are in USD. They should not be added directly without converting currencies.</p>
+<p>The key comparison is the initial DynamoDB ingestion:</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th align="right">Estimated ingestion cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct on-demand writes</td>
+<td align="right">$19,062.50</td>
+</tr>
+<tr>
+<td>Native S3 import</td>
+<td align="right">$262.50</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td align="right">$18,800</td>
+</tr>
+</tbody></table>
+<p>That represents approximately <strong>98.6% lower initial ingestion cost</strong> using the S3 import approach.</p>
+<p>This comparison focuses on the initial bulk load. A complete comparison should also include DMS instance cost for both migration approaches, Aurora snapshot and restored-instance runtime, CDC duration, and any additional data processing beyond the S3 line items above.</p>
+<p>The actual CSV size may also be larger than 1.75 TB because CSV delimiters, quoting, attribute names and other formatting overhead contribute to the uncompressed file size. The actual S3 import size is the correct input for a more precise estimate.</p>
+<p>You can verify the pricing using:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://aws.amazon.com/dms/pricing/">AWS DMS Pricing</a></li>
+<li><a target="_blank" rel="noopener" href="https://aws.amazon.com/dynamodb/pricing/">Amazon DynamoDB Pricing</a></li>
+<li><a target="_blank" rel="noopener" href="https://aws.amazon.com/s3/pricing/">Amazon S3 Pricing</a></li>
+<li><a target="_blank" rel="noopener" href="https://calculator.aws/">AWS Pricing Calculator</a></li>
+</ul>
+<h2 id="Things-to-consider"><a href="#Things-to-consider" class="headerlink" title="Things to consider"></a>Things to consider</h2><p>Although this approach worked well for our migration, there are a few important things to consider before implementing it.</p>
+<h3 id="Binlog-retention"><a href="#Binlog-retention" class="headerlink" title="Binlog retention"></a>Binlog retention</h3><p>The MySQL binlog must remain available until CDC has consumed all required changes.</p>
+<p>For a migration involving billions of records, the full-load and import phases can take a considerable amount of time.</p>
+<p>Make sure the binlog retention period is sufficient. Monitor CDC latency and ensure that the required binlog files are not purged before replication catches up.</p>
+<h3 id="Consistent-snapshot-and-CDC-checkpoint"><a href="#Consistent-snapshot-and-CDC-checkpoint" class="headerlink" title="Consistent snapshot and CDC checkpoint"></a>Consistent snapshot and CDC checkpoint</h3><p>The snapshot and CDC starting position must represent the same logical point in time.</p>
+<p>The binlog filename and position returned by <code>SHOW MASTER STATUS</code> are useful for establishing the checkpoint, but the timing and coordination with snapshot creation are critical.</p>
+<p>If the checkpoint is incorrect, some changes may be missed or applied more than once.</p>
+<h3 id="S3-storage-and-compression"><a href="#S3-storage-and-compression" class="headerlink" title="S3 storage and compression"></a>S3 storage and compression</h3><p>GZIP significantly reduces the amount of data stored in S3.</p>
+<p>However, DynamoDB import pricing is based on the uncompressed source file size.</p>
+<p>We kept exports in S3 for <strong>about one week</strong>—enough to import and validate—then <strong>deleted</strong> the objects. We did not keep a long-lived backup in the bucket; if we needed a re-import, we would run another export from the snapshot path instead of relying on stale S3 data.</p>
+<p>Still worth planning for:</p>
+<ul>
+<li>S3 request charges during the export.</li>
+<li>Compression ratio (affects stored GB, not DynamoDB import billing).</li>
+<li>Explicit deletion or lifecycle expiry so objects are not left behind by mistake.</li>
+</ul>
+<h3 id="Data-validation"><a href="#Data-validation" class="headerlink" title="Data validation"></a>Data validation</h3><p>A successful import does not necessarily mean the migration is correct.</p>
+<p>We recommend validating:</p>
+<ul>
+<li>Record counts.</li>
+<li>Partition keys and sort keys.</li>
+<li>Data types and null values.</li>
+<li>Sample records across different tables and partitions.</li>
+<li>CDC updates, inserts and deletes.</li>
+</ul>
+<p>For a migration of this size, validation should be part of the migration plan rather than something done at the end.</p>
+<h2 id="Conclusion"><a href="#Conclusion" class="headerlink" title="Conclusion"></a>Conclusion</h2><p>Migrating 25 billion records is not just about choosing the right migration service. It is also about understanding how different AWS services can work together.</p>
+<p>Instead of using DMS to write billions of records directly into DynamoDB, we used S3 as an intermediate layer and leveraged DynamoDB’s native bulk import functionality.</p>
+<p>The final approach was:</p>
+<ol>
+<li>Create a database instance from a production snapshot.</li>
+<li>Capture the MySQL binlog checkpoint from production using <code>SHOW MASTER STATUS</code>.</li>
+<li>Use AWS DMS to perform the full load from the restored instance into S3.</li>
+<li>Import the GZIP-compressed CSV files into DynamoDB using its native import functionality.</li>
+<li>Start CDC from the original production database using the captured binlog checkpoint.</li>
+</ol>
+<p>This provided a cost-effective way to migrate a very large dataset while keeping the initial full-load workload away from the production database.</p>
+<p>The estimated initial ingestion cost was around $263 using S3 import, compared with $19,063 for direct on-demand writes under the assumptions above.</p>
+<p>Sometimes, adding an intermediate step to an architecture can actually make the overall system simpler, cheaper and more scalable.</p>
+<p>The key is knowing when to use the native capabilities of each AWS service instead of making one service do everything.</p>
+
+    </div>
+  </div>
+
+  <nav class="article-adjacent" aria-label="Post navigation">
+    
+    
+    <a class="adjacent-link adjacent-next" href="/2023/10/15/longest-palindromic-substring/">
+      <span>Next</span>
+      <strong>Longest Palindromic Substring</strong>
+    </a>
+    
+  </nav>
+
+  
+  
+  <section class="related-posts" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related</h2>
+    <ul>
+      
+      <li><a href="/2021/07/12/design-job-scheduler/">Design a job scheduler</a></li>
+      
+      <li><a href="/2021/07/06/scaling-collaborative-editor/">Scale a real-time collaborative editor</a></li>
+      
+      <li><a href="/2021/07/04/collaborative-editor/">Building a real-time collaborative editor</a></li>
+      
+    </ul>
+  </section>
+  
+</article>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-name">Mahfuzur Rahman</p>
+    <p class="footer-links">
+      <a href="https://github.com/mahfuzsust" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.linkedin.com/in/mahfuzsust/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span aria-hidden="true">·</span>
+      <a href="/atom.xml">RSS</a>
+    </p>
+    <p class="footer-copy">© 2026 Mahfuzur Rahman</p>
+  </div>
+</footer>
+  
+<script src="/js/theme.js"></script>
+
+  
+    
+<script src="/js/post.js"></script>
+
+  
+</body>
+</html>
