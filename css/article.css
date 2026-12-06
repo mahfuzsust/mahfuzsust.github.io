@@ -36,16 +36,52 @@
 
 .article-layout {
   display: grid;
-  grid-template-columns: 12rem minmax(0, var(--article-width));
+  grid-template-columns: minmax(0, var(--article-width));
   gap: 2.5rem;
   align-items: start;
   justify-content: center;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.article-body {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Side TOC: only use two columns when the nav is actually shown */
+.article-layout:has(.article-toc:not([hidden])) {
+  grid-template-columns: 12rem minmax(0, var(--article-width));
+  max-width: calc(12rem + 2.5rem + var(--article-width));
+}
+
+.article-layout:has(.article-toc:not([hidden])) .article-toc {
+  grid-column: 1;
+}
+
+.article-layout:has(.article-toc:not([hidden])) .article-body {
+  grid-column: 2;
+}
+
+.article-layout.article-layout--with-toc {
+  grid-template-columns: 12rem minmax(0, var(--article-width));
+  max-width: calc(12rem + 2.5rem + var(--article-width));
+}
+
+.article-layout.article-layout--with-toc .article-toc {
+  grid-column: 1;
+}
+
+.article-layout.article-layout--with-toc .article-body {
+  grid-column: 2;
 }
 
 .article-toc {
   position: sticky;
   top: 5rem;
+  z-index: 2;
   font-size: 0.8125rem;
+  align-self: start;
 }
 
 .toc-title {
@@ -139,28 +175,230 @@
   padding: 0.1em 0.35em;
 }
 
-.prose pre {
+/* Hexo highlight.js blocks: figure > table > gutter + code */
+.prose figure.highlight {
+  position: relative;
+  margin: 1.25rem 0 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  background: var(--code-bg, #f0efeb);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+html[data-theme="dark"] .prose figure.highlight {
+  --code-bg: #1e1e1e;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .prose figure.highlight {
+    --code-bg: #1e1e1e;
+  }
+}
+
+.prose figure.highlight table,
+.prose figure.highlight tr,
+.prose figure.highlight td {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-collapse: collapse;
+}
+
+.prose figure.highlight table {
+  width: max-content;
+  min-width: 100%;
+  table-layout: auto;
+}
+
+.prose figure.highlight td.gutter {
+  width: 1%;
+  white-space: nowrap;
+  vertical-align: top;
+  background: color-mix(in srgb, var(--code-bg, #f0efeb) 85%, var(--text-muted));
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+
+.prose figure.highlight td.code {
+  width: 100%;
+  vertical-align: top;
+}
+
+.prose figure.highlight pre {
+  margin: 0;
+  padding: 1rem;
+  line-height: 1.55;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  white-space: pre;
+  word-break: normal;
+  overflow: visible;
+}
+
+.prose figure.highlight .gutter pre {
+  padding: 1rem 0.65rem 1rem 0.75rem;
+  text-align: right;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.prose figure.highlight .code pre {
+  padding: 1rem 1rem 1rem 0.75rem;
+}
+
+.prose figure.highlight code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Hexo emits <span class="line">…</span><br>; keep one row per line (incl. blanks). */
+.prose figure.highlight br {
+  display: none;
+}
+
+.prose figure.highlight .line {
+  display: block;
+  min-height: 1.55em;
+}
+
+/* Mermaid and other non-highlight blocks */
+.prose > pre,
+.prose pre.mermaid {
   position: relative;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1rem 1rem 1rem;
+  padding: 1rem;
   overflow-x: auto;
   margin: 1.25rem 0 1.5rem;
   line-height: 1.5;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
 }
 
-.prose pre code {
-  background: none;
-  border: none;
-  padding: 0;
-  font-size: 0.85rem;
+/* Syntax highlighting (highlight.js classes inside .code pre) */
+.prose .highlight .code pre {
+  color: var(--code-fg, #383a42);
+}
+
+html[data-theme="dark"] .prose .highlight .code pre {
+  --code-fg: #abb2bf;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .prose .highlight .code pre {
+    --code-fg: #abb2bf;
+  }
+}
+
+.prose .highlight .function .keyword,
+.prose .highlight .constant {
+  color: #0184bc;
+}
+
+.prose .highlight .keyword,
+.prose .highlight .attribute {
+  color: #a626a4;
+}
+
+.prose .highlight .number,
+.prose .highlight .literal {
+  color: #986801;
+}
+
+.prose .highlight .string,
+.prose .highlight .symbol .string,
+.prose .highlight .meta {
+  color: #50a14f;
+}
+
+.prose .highlight .title,
+.prose .highlight .class .title {
+  color: #c18401;
+}
+
+.prose .highlight .comment {
+  color: #a0a1a7;
+  font-style: italic;
+}
+
+.prose .highlight .built_in,
+.prose .highlight .params {
+  color: #e45649;
+}
+
+.prose .highlight .variable,
+.prose .highlight .subst {
+  color: #4078f2;
+}
+
+.prose .highlight .section,
+.prose .highlight .selector-tag {
+  color: #a626a4;
+}
+
+html[data-theme="dark"] .prose .highlight .keyword,
+html[data-theme="dark"] .prose .highlight .attribute {
+  color: #c678dd;
+}
+
+html[data-theme="dark"] .prose .highlight .function .keyword,
+html[data-theme="dark"] .prose .highlight .constant {
+  color: #61afef;
+}
+
+html[data-theme="dark"] .prose .highlight .number,
+html[data-theme="dark"] .prose .highlight .literal {
+  color: #d19a66;
+}
+
+html[data-theme="dark"] .prose .highlight .string {
+  color: #98c379;
+}
+
+html[data-theme="dark"] .prose .highlight .comment {
+  color: #5c6370;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .prose .highlight .keyword,
+  html:not([data-theme="light"]) .prose .highlight .attribute {
+    color: #c678dd;
+  }
+
+  html:not([data-theme="light"]) .prose .highlight .function .keyword,
+  html:not([data-theme="light"]) .prose .highlight .constant {
+    color: #61afef;
+  }
+
+  html:not([data-theme="light"]) .prose .highlight .number,
+  html:not([data-theme="light"]) .prose .highlight .literal {
+    color: #d19a66;
+  }
+
+  html:not([data-theme="light"]) .prose .highlight .string {
+    color: #98c379;
+  }
+
+  html:not([data-theme="light"]) .prose .highlight .comment {
+    color: #5c6370;
+  }
 }
 
 .code-copy {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 1;
   font-size: 0.75rem;
   font-family: var(--font-sans);
   padding: 0.2rem 0.45rem;
